@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />    
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>HTML + CSS</title>
+    <link rel="stylesheet" href="../styles.css" />    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  </head>
+  <script>
+    document.getElementById("shareBtn").addEventListener("click", function(){
+      var data = {
+        title: "Bronx Community Network",
+        text: "Connecting Bronx residents with resources, events, and opportunities",
+        url: "https://www.bronxcommunity.net"
+      };
+      if (navigator.share) {
+        navigator.share(data);
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(data.url);
+        this.textContent = "Link copied";
+      }
+    });
+    </script>
+  <body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo"><a href="index.html">Bronx<br><span>Community</span><br>Network</a></div>
+    <nav>
+      <ul>
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fiyVram19UOnHtO7PYu3EC1OdCHU8JZJicEUgRq5GANUN0dHVTNJU1BOWk5UVUtVWlpVT0lQU1FKSi4u">Newsletter</a></li>
+        <li><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fiyVram19UOnHtO7PYu3EC1OdCHU8JZJicEUgRq5GANUOFpHUTdRRFVMVkIzV1ExRUJRSjJTTTNaUi4u">Contact</a></li>
+        <li class="dropdown">
+          <details>
+            <summary>Resources</summary>
+            <ul class="dropdown-menu">
+              <li><a href="/resources/legal.html">Legal & Immigration</a></li>
+              <li><a href="/resources/idnyc.html">IDNYC</a></li>
+              <li><a href="/resources/housing.html">Housing &amp; Shelter</a></li>
+              <li><a href="/resources/food.html">Food &amp; Essentials</a></li>
+              <li><a href="/resources/work.html">Work &amp; Jobs</a></li>
+              <li><a href="/resources/education.html">Education &amp; Learning</a></li>
+              <li><a href="/resources/resources.html">More Resources</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+</header>
+
+  <main>
+
+    <div class="layout">
+        <div class="main-column">
+    
+      <h1>Food & Essentials</h1>
+      <hr class="thick-rule">
+      <strong>Note: Call before you go. Pantry hours change often. </strong>
+      <p class="lede">Where to get free food in the Bronx</p>
+
+    
+      <p><a class="cta" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fiyVram19UOnHtO7PYu3EC1OdCHU8JZJicEUgRq5GANUN0dHVTNJU1BOWk5UVUtVWlpVT0lQU1FKSi4u">Join our newsletter to stay up to date of more legal & immigration resources →</a></p>
+      
+        <p class="eyebrow">Food & Essentials</p>
+      <h2><a href="https://www.bronxcommunity.net/legal" style="text-decoration:none">Where to get free food in the Bronx</a></h2>
+      <img src="https://raw.githubusercontent.com/bronxcommunity/project2/main/id.jpg" alt="idnyc">
+
+      <h2>What is an IDNYC?</h2>
+      <p>IDNYC is a municipal ID card for New York City residents and is not the same as New York State identification cards issued by the state.</p>
+      <b>It is free for anyone that lives in NYC, regardless of their immigration status.</b>
+      <strong>Note</strong>
+      <strong>If you are looking to apply for a Non-Driver ID, Enhanced or REAL ID, please visit the New York State Department of Motor Vehicles (DMV) website or call 311.</strong>
+      <strong>Free</strong>
+
+      <h3>IDNYC’s Benefits</h3>
+      <p>The <b>free</b>, municipal identification card for New York City residents, ages 10 and up, provides access to a wide variety of services and programs offered by the City.</p>
+      <p>Some of these benefits are:</p>
+      
+      <ul>
+        <li>Receive health benefits</li>
+        <li>Free or reduced admission and other benefits at participating museums, zoos, and botanical gardens</li>
+        <li>Entry into public buildings, like schools</li>
+        <li>Take high school equivalency exam in NYC</li>
+        <li>Use as ID when applying for affordable housing through NYC Housing Connect</li>
+      </ul>
+
+      <h3>How to Apply</h3>
+      <p>You can now get an IDNYC card <b>without an appointment</b> at certain locations.</p>
+      <p><b>Walk-ins</b> are welcome on a <b>first-come, first-served</b> basis at this Bronx location on this day:</p>
+      <b>Bronx Monterey</b>
+      <p>1910 Monterey Ave, Bronx, NY 10457</p>
+      <p>Wednesdays</p>
+      <p>9:00 AM to 5:00 PM</p>
+      <p>All other locations in the Bronx still require an appointment.</p>
+      <em>Book other locations online at nyc.gov/idnyc or call 311. New appointments are released every Friday for the following week.</em>
+
+      <h3>What to Bring</h3>
+      <ul>
+        <li>Proof of identity (3 points)</li>
+      <li>Proof you live in NYC (1 point)</li>
+      <li>At least one document must have your photo, and one must show your date of birth</li>
+      <li>Bring originals - no photocopies</li>
+      </ul>
+      <p>Not sure what counts? Check the Document Calculator at nyc.gov/idnyc</p>
+      <em>Card arrives by mail in 10 - 14 business days.</em>
+
+      <p><a class="cta" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fiyVram19UOnHtO7PYu3EC1OdCHU8JZJicEUgRq5GANUN0dHVTNJU1BOWk5UVUtVWlpVT0lQU1FKSi4u">Found this information helpful? Join our newsletter to stay up to date of more resources →</a></p>
+
+          <section>
+            <p class="eyebrow">More Resources</p>
+            <h2>Start here</h2>
+    
+            <article class="card">
+              <img  class="foto" src="https://github.com/bronxcommunity/project2/blob/main/housing.jpg?raw=true" alt="housing">
+              <div><p class="eyebrow">Housing & Shelter</p><h3><a href="#">Housing help, explained clearly</a></h3>
+              <p>Where to go, what to bring, and what to expect. Verified before posting.</p><a class="cta" href="https://www.bronxcommunity.net">See housing resources →</a></div>
+            </article>
+    
+            <article class="card">
+              <img  class="foto" src="https://github.com/bronxcommunity/project2/blob/main/Food.jpg?raw=true" alt="food">
+              <div><p class="eyebrow">Food & Essential</p><h3><a href="#">Food support near you</a></h3><p>Pantries, meal programs, diapers, and essentials, with days and times checked first.</p><a class="cta" href="#">See food resources →</a></div>
+            </article>
+    
+            <article class="card">
+              <img class="foto" src="https://github.com/bronxcommunity/project2/blob/main/Work.jpg?raw=true" alt="work">
+              <div><p class="eyebrow">Jobs & Training</p><h3><a href="#">Jobs and training opportunities</a></h3><p>Openings, training programs, and deadlines Bronx residents can act on.</p><a class="cta" href="#">See work resources →</a></div>
+            </article>
+    
+            <article class="card">
+              <img class="foto" src="https://github.com/bronxcommunity/project2/blob/main/Education.jpg?raw=true" alt="education">
+              <div><p class="eyebrow">More Resources</p><h3><a href="#">Check out our weekly resources available to Bronx residents</a></h3><p>Education, childcare, youth programs, and family support in one place.</p><a class="cta" href="#">See more resources →</a></div>
+            </article>
+          </section>
+    
+        </div>
+        <div class="right-column">
+          <aside class="helpnow">
+            <h2>Looking for help right now?</h2>
+            <a class="gold-btn" href="/resources/resources.html">Find resources →</a>
+          </aside>
+          <aside class="weekend">
+            <p class="eyebrow">This Weekend</p>
+            <h2>Free things to do in the Bronx</h2>
+    
+            <div class="listing"><div class="listing-label">Saturday</div><div><a class="name" href="https://www.nycgovparks.org/events/2026/12/26/natures-workshop-winter-landscape-watercolor-painting">Nature's Workshop: Winter Landscape Watercolor Painting</a></div></div>
+            <div class="listing"><div class="listing-label">Sat &amp; Sun</div><div><a class="name" href="https://bronxmuseum.org/events/?from=2026-12-26">Four exhibitions at The Bronx Museum</a></div></div>
+            <div class="listing"><div class="listing-label">Sunday</div><div><a class="name" href="https://www.nycgovparks.org/events/2026/12/27/winter-wonderland-hike">Winter Wonderland Hike</a></div></div>
+          </aside>
+        </div>
+      </div>
+</main>
+
+<footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Bronx<br>Community<br>Network</div>
+      <p><a href="https://www.bronxcommunity.net">www.bronxcommunity.net</a></p>
+      <p>Connecting Bronx residents with resources, events, and opportunities</p>
+      
+      <nav class="socials" aria-label="Social media">
+        <a href="https://www.instagram.com/bronxcommunity" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.facebook.com/Bronxcommunity.net" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.threads.com/@bronxcommunity" target="_blank" rel="noopener" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://www.tiktok.com/@bronxcommunity" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://www.linkedin.com/in/bronxcommunity" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@bronxcommunity" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <button id="shareBtn" class="share-btn" type="button" aria-label="Share this page"><i class="fa-solid fa-share-nodes"></i></button>
+      </nav>
+    </div>
+  </footer>
+  </body>
+  </html>

@@ -1,0 +1,269 @@
+:root{
+  --ink:#111111;
+  --blue:#1457a8;
+  --gold:#d9a400;
+  --yellow:red;
+  --cream:#f5efe0;
+  --gray:#6b7280;
+  --line:#e5e7eb;
+  --navy: navy;
+  --orange: orange;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+
+nav {
+  padding-bottom: 30px;
+  padding-left: 10px;
+}
+
+nav ul {
+  list-style-type: none;
+  padding: 10px;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  font-family: "PT Serif", serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.parent{
+  display:grid;
+  grid-template-columns:1fr 1fr;  /* two equal columns, side by side */
+  gap:5px;
+  padding:5px;
+}
+
+.parent .card{
+  display:block;
+  padding:10px;
+}
+
+.aboutus {
+  padding: 15px;
+  margin: 10px;
+}
+
+.founder {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: auto;
+}
+
+article img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.foto {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+}
+
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff;font-size:17px;line-height:1.55}
+a{color:var(--ink)}
+.site-header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
+.header-inner{max-width:none;width:100%;margin:0;padding:14px 32px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-weight:900;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;font-size:18px}
+.logo span{color:var(--blue)}
+.logo a{text-decoration: none;}
+.header-btn{background:var(--gold);color:#111;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.06em;padding:10px 14px;text-transform:uppercase;white-space:nowrap}
+main{max-width:none;width:100%;margin:0;padding:28px 32px 0}
+.breadcrumb{font-size:13px;color:var(--gray);margin-bottom:18px}
+.lede{font-size:24px;line-height:1.3;font-weight:600;margin:0 0 18px}
+.author-row{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;border:2px solid #fff}
+.avatar + .avatar{margin-left:-24px;background:var(--ink)}
+.author-name{font-weight:700;font-size:15px}
+.date{color:var(--gray);font-size:14px}
+.forward{text-align:center;color:var(--gray);font-size:15px;margin:22px 0}
+.forward a{font-weight:800}
+.thick-rule{border:0;border-top:4px solid var(--ink);margin:26px 0}
+.eyebrow{color:var(--yellow);font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+.masthead-eyebrow{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
+.highlight{background:var(--yellow);padding:1px 5px}
+h1{font-family:var(--serif);font-size:clamp(48px,11vw,48px);line-height:.98;margin:10px 0 14px;letter-spacing:-.03em}
+.masthead-meta{color:var(--gray);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.intro{font-family:var(--serif);font-style:italic;font-size:20px}
+.cta{font-weight:800;text-decoration:none;text-decoration-thickness:4px;text-decoration-color:var(--yellow);text-underline-offset:3px;color:var(--yellow)}
+section{margin:44px 0}
+h2{font-family:var(--serif);font-size:24px;line-height:1.08;margin:8px 0 14px;letter-spacing:-.02em}
+h3{font-family:var(--serif);font-size:24px;line-height:1.12;margin:6px 0 8px}
+h3 a{text-decoration:none}
+.hero-photo{width:100%;aspect-ratio:16/9;border-radius:8px;background:linear-gradient(135deg,var(--blue),#0b2f5c 55%,var(--gold));display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:30px;text-align:center;padding:24px;margin:20px 0}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.stat{background:var(--ink);color:#fff;padding:22px;min-height:130px}
+.stat strong{font-family:var(--serif);font-size:44px;display:block;line-height:1}
+.stat span{font-size:14px;color:#d1d5db}
+.source{color:var(--gray);font-size:13px}
+blockquote{font-family:var(--serif);font-style:italic;font-size:30px;line-height:1.25;margin:30px 0}
+.promo{background:var(--ink);color:#fff;padding:30px;margin:44px 0}
+.promo h2{color:#fff}
+.promo .eyebrow{color:var(--gold)}
+.gold-btn{display:inline-block;background:var(--yellow);color:var(--line);text-decoration:none;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:15px;padding:0px 5px;margin-top:0px}
+.panel{background:var(--cream);padding:28px;margin:44px 0}
+.poll-options{display:grid;gap:10px;margin:18px 0}
+.poll-options button{font:inherit;font-weight:700;text-align:left;background:#fff;border:1px solid #d6cdb8;padding:14px;cursor:pointer}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:12px 0;font-size:14px}
+.bar{height:6px;background:#e7dfca;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--gold)}
+.card{display:grid;grid-template-columns:112px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.card-tile{background:var(--ink);color:#fff;min-height:112px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.card-tile strong{font-family:var(--serif);font-size:30px;line-height:1}
+.card-tile span{font-size:12px;color:#d1d5db;text-transform:uppercase;letter-spacing:.08em}
+.card p{margin:0 0 10px;color:#374151}
+.listing{display:grid;grid-template-columns:128px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.listing-label{font-family:var(--serif);font-weight:700;font-size:16px}
+.listing p{margin:4px 0;color:#374151}
+.listing .name{font-weight:900}
+.map{color:var(--gold);font-weight:900;text-decoration:none}
+.signoff{font-family:var(--serif);font-size:20px;margin:44px 0}
+footer{background:navy;color:#fff;margin-top:56px}
+.footer-inner{max-width:none;width:100%;margin:0;padding:17px 32px 20px}
+.footer-logo{font-weight:900;text-transform:uppercase;line-height:.95;margin-bottom:16px}
+.footer-inner a{color:#fff}
+.sticky-bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:12px;font-size:14px;font-weight:700}
+.sticky-bar a{text-decoration:none}
+
+
+/* Resources left, This Weekend right */
+.layout{display:flex;gap:32px;align-items:flex-start}
+.main-column{flex:1;min-width:0}
+.weekend{width:360px;flex-shrink:0;margin:0;position:sticky;top:90px;align-self:flex-start;border-left:1px solid var(--line);padding-left:24px;max-height:calc(100vh - 110px);overflow-y:auto}
+.weekend .listing{grid-template-columns:72px 1fr;gap:12px}
+
+/* Footer social media links */
+.socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;padding:0}
+.socials a{
+  width:44px;height:44px;
+  display:grid;place-items:center;
+  border:1px solid #555;border-radius:50%;
+  color:#fff;text-decoration:none;font-size:18px;
+}
+.socials a:hover{background:var(--yellow);color:#111;border-color:var(--yellow)}
+
+/* Right column: Help Now on top, This Weekend below */
+.right-column{width:360px;flex-shrink:0;position:sticky;top:90px;align-self:flex-start;border-left:1px solid var(--line);padding-left:24px;max-height:calc(100vh - 110px);overflow-y:auto}
+.helpnow{background:var(--ink);color:#fff;padding:12px;margin-bottom:15px}
+.helpnow h2{color:#fff;font-size:22px}
+.weekend{width:auto;position:static;border-left:0;padding-left:0;max-height:none;overflow:visible}
+
+.socials .share-btn{
+  width:44px;height:44px;
+  display:grid;place-items:center;
+  background:transparent;
+  border:1px solid #555;border-radius:50%;
+  color:#fff;font-size:18px;
+  cursor:pointer;padding:0;
+}
+.socials .share-btn:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+
+/* Phone header: stack logo over nav so the menu does not overflow */
+.socials{padding:0}
+
+.weekend h2{font-size:22px}
+
+/* Right column stays firm, no scrolling inside it */
+.right-column{max-height:none;overflow:visible}
+.helpnow p{margin:0 0 6px;font-size:15px}
+.weekend .listing{padding:12px 0}
+
+/* Fit right column on screen: compact, firm, nothing cut off */
+.right-column{top:140px}
+.helpnow{padding:16px}
+.helpnow h2{font-size:20px;margin:0 0 6px}
+.helpnow p{font-size:14px;line-height:1.4}
+.helpnow .gold-btn{display:block;text-align:center;padding:10px 12px;margin-top:15px}
+.weekend .eyebrow{margin-bottom:4px}
+.weekend h2{font-size:20px;margin:0 0 6px}
+.weekend .listing{padding:8px 0}
+.weekend .listing-label{font-size:13px}
+.weekend .listing .name{font-size:15px}
+
+/* Responsive: adapt to different browsers and screen sizes */
+img{max-width:100%}
+.parent .card img{border-radius:8px;margin:14px 0}
+.card .foto{border-radius:8px}
+
+/* Dropdown menu */
+.dropdown{position:relative}
+.dropdown summary{
+  font-family:"PT Serif",serif;
+  font-weight:700;
+  cursor:pointer;
+  list-style:none;
+}
+.dropdown summary::-webkit-details-marker{display:none}
+.dropdown summary::after{content:" ▾"}
+.dropdown-menu{
+  position:absolute;
+  top:100%;
+  left:0;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:8px;
+  box-shadow:0 10px 30px rgba(0,0,0,.12);
+  padding:10px 0;
+  margin:8px 0 0;
+  min-width:220px;
+  display:block;
+  z-index:20;
+}
+.dropdown-menu li{list-style:none}
+.dropdown-menu a{display:block;padding:8px 18px;white-space:nowrap}
+.dropdown-menu a:hover{background:#f3f4f6}
+
+/* Tablet and small laptop */
+@media (max-width:1024px){
+  .right-column{width:300px}
+  .card{grid-template-columns:96px 1fr}
+}
+
+/* Phone */
+@media (max-width:800px){
+  .dropdown-menu{position:static;box-shadow:none;border:0;padding-left:16px}
+  .site-header{position:static}
+  .header-inner{flex-direction:column;align-items:flex-start;padding:12px 16px;gap:6px}
+  .site-header nav{padding:0}
+  .site-header nav ul{flex-wrap:wrap;gap:6px 14px;padding:0;margin:0}
+  .site-header nav a{font-size:14px}
+  main{padding:20px 16px 0}
+  h1{font-size:38px}
+  .lede{font-size:19px}
+  h2{font-size:22px}
+  h3{font-size:20px}
+  section{margin:28px 0}
+  .layout{flex-direction:column}
+  .right-column{width:100%;position:static;border-left:0;padding-left:0;max-height:none;overflow:visible}
+  .parent{grid-template-columns:1fr 1fr;gap:14px;padding:0}
+  .parent .card{padding:0}
+  .parent h2{font-size:19px}
+  .parent .source{font-size:13px}
+  article img{height:140px}
+  .card{grid-template-columns:96px 1fr;gap:14px;padding:18px 0}
+  .foto{height:96px}
+  .weekend .listing{grid-template-columns:64px 1fr;gap:10px}
+  .footer-inner{padding:24px 16px}
+}
+
+/* Small phone */
+@media (max-width:480px){
+  .parent{grid-template-columns:1fr}
+  .card{grid-template-columns:80px 1fr}
+  .foto{height:80px}
+  h1{font-size:34px}
+  .socials a{padding:7px 12px;font-size:13px}
+}
+
+
+
+

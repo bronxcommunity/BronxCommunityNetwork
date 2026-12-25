@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />    
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>HTML + CSS</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  </head>
+  <script>
+    document.getElementById("shareBtn").addEventListener("click", function(){
+      var data = {
+        title: "Bronx Community Network",
+        text: "Connecting Bronx residents with resources, events, and opportunities",
+        url: "https://www.bronxcommunity.net"
+      };
+      if (navigator.share) {
+        navigator.share(data);
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(data.url);
+        this.textContent = "Link copied";
+      }
+    });
+    </script>
+  <body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo"><a href="index.html">Bronx<br><span>Community</span><br>Network</a></div>
+    <nav>
+      <ul>
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fiyVram19UOnHtO7PYu3EC1OdCHU8JZJicEUgRq5GANUN0dHVTNJU1BOWk5UVUtVWlpVT0lQU1FKSi4u">Newsletter</a></li>
+        <li><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fiyVram19UOnHtO7PYu3EC1OdCHU8JZJicEUgRq5GANUOFpHUTdRRFVMVkIzV1ExRUJRSjJTTTNaUi4u">Contact</a></li>
+        <li class="dropdown">
+          <details>
+            <summary>Resources</summary>
+            <ul class="dropdown-menu">
+              <li><a href="/resources/legal.html">Legal & Immigration</a></li>
+              <li><a href="/resources/idnyc.html">IDNYC</a></li>
+              <li><a href="/resources/housing.html">Housing &amp; Shelter</a></li>
+              <li><a href="/resources/food.html">Food &amp; Essentials</a></li>
+              <li><a href="/resources/work.html">Work &amp; Jobs</a></li>
+              <li><a href="/resources/education.html">Education &amp; Learning</a></li>
+              <li><a href="/resources/resources.html">More Resources</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+</header>
+
+<main>
+
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Bronx<br>Community<br>Network</div>
+      <p><a href="https://www.bronxcommunity.net">www.bronxcommunity.net</a></p>
+      <p>Connecting Bronx residents with resources, events, and opportunities</p>
+      
+      <nav class="socials" aria-label="Social media">
+        <a href="https://www.instagram.com/bronxcommunity" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.facebook.com/Bronxcommunity.net" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.threads.com/@bronxcommunity" target="_blank" rel="noopener" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://www.tiktok.com/@bronxcommunity" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://www.linkedin.com/in/bronxcommunity" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@bronxcommunity" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <button id="shareBtn" class="share-btn" type="button" aria-label="Share this page"><i class="fa-solid fa-share-nodes"></i></button>
+      </nav>
+    </div>
+  </footer>
+  </body>
+  </html>

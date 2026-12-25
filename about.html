@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />    
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>HTML + CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  </head>
+  <script>
+    document.getElementById("shareBtn").addEventListener("click", function(){
+      var data = {
+        title: "Bronx Community Network",
+        text: "Connecting Bronx residents with resources, events, and opportunities",
+        url: "https://www.bronxcommunity.net"
+      };
+      if (navigator.share) {
+        navigator.share(data);
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(data.url);
+        this.textContent = "Link copied";
+      }
+    });
+    </script>
+  <body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo"><a href="index.html">Bronx<br><span>Community</span><br>Network</a></div>
+    <nav>
+      <ul>
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fiyVram19UOnHtO7PYu3EC1OdCHU8JZJicEUgRq5GANUN0dHVTNJU1BOWk5UVUtVWlpVT0lQU1FKSi4u">Newsletter</a></li>
+        <li><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fiyVram19UOnHtO7PYu3EC1OdCHU8JZJicEUgRq5GANUOFpHUTdRRFVMVkIzV1ExRUJRSjJTTTNaUi4u">Contact</a></li>
+        <li class="dropdown">
+          <details>
+            <summary>Resources</summary>
+            <ul class="dropdown-menu">
+              <li><a href="/resources/legal.html">Legal & Immigration</a></li>
+              <li><a href="/resources/idnyc.html">IDNYC</a></li>
+              <li><a href="/resources/housing.html">Housing &amp; Shelter</a></li>
+              <li><a href="/resources/food.html">Food &amp; Essentials</a></li>
+              <li><a href="/resources/work.html">Work &amp; Jobs</a></li>
+              <li><a href="/resources/education.html">Education &amp; Learning</a></li>
+              <li><a href="/resources/resources.html">More Resources</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+</header>
+
+<main>
+  
+  <h1>About Us</h1>
+
+  <article class="aboutus">
+    <h2>Mission</h2>
+  <p>Bronx Community Network exists to connect Bronx residents with the resources, events, and opportunities meant to support them - all in one clear, accessible place. Too many programs go unused simply because information is scattered and hard to find.</p>
+  </article>
+
+  <article class="aboutus">
+    <h2>Why are we here?</h2>
+  <p>The Bronx has plenty of resources, but many are scattered across dozens of sites, flyers, and group chats, making them hard to find exactly when people need them most.</p>
+  <p>We are one accessible hub where Bronx residents can find local resources, services, and events all in one place.</p>
+  </article>
+
+  <article class="aboutus">
+    <h2>Meet the Founder</h2>
+  <p>My name is Charley Jose Hernandez, and I am the founder of the Bronx Community Network. I built this platform after seeing firsthand how challenging it can be for Bronx residents to find clear, accessible information about the resources meant to support them.</p>
+  <p>In my day-to-day work as a Communications Engagement Coordinator at a nonprofit, I regularly help people navigate services, and I have noticed how often community members miss out simply because the information is not centralized. That gap is what inspired me to build the Bronx Community Network - a place designed to connect residents with the support they deserve.</p>
+  <img src="https://raw.githubusercontent.com/bronxcommunity/project2/main/Founder.png" alt="Charley Jose Hernandez, Founder" class="founder">
+  <p class="tagline">Charley Jose Hernandez</p>
+  <p class="tagline">Founder, Bronx Community Network.</p>
+  </article>
+  
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Bronx<br>Community<br>Network</div>
+    <p><a href="https://www.bronxcommunity.net">www.bronxcommunity.net</a></p>
+    <p>Connecting Bronx residents with resources, events, and opportunities</p>
+    
+    <nav class="socials" aria-label="Social media">
+      <a href="https://www.instagram.com/bronxcommunity" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://www.facebook.com/Bronxcommunity.net" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://www.threads.com/@bronxcommunity" target="_blank" rel="noopener" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
+      <a href="https://www.tiktok.com/@bronxcommunity" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      <a href="https://www.linkedin.com/in/bronxcommunity" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="https://www.youtube.com/@bronxcommunity" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <button id="shareBtn" class="share-btn" type="button" aria-label="Share this page"><i class="fa-solid fa-share-nodes"></i></button>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
