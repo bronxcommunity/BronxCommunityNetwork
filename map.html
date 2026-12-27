@@ -21,7 +21,7 @@
       #map{height:640px;width:100%;border:1px solid var(--line);z-index:1;margin-top:24px}
       .map-count{margin-top:28px}
       .map-listing{cursor:pointer}
-      .map-listing .card-tile{background:var(--cream);min-height:112px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+      .map-listing .card-tile{background:var(--cream);color:var(--ink);min-height:112px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
       .map-listing .card-tile strong{font-family:var(--serif);font-size:28px;line-height:1}
       .map-listing .card-tile span{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
       .map-listing:focus{outline:2px solid var(--blue);outline-offset:4px}
@@ -42,9 +42,13 @@
         .header-inner nav a,.header-inner nav summary{font-size:16px;white-space:nowrap}
         .dropdown-menu{max-width:calc(100vw - 32px)}
         main{padding:20px 16px 0}
-        .layout{display:block}
-        .main-column,.right-column{width:100%;min-width:0}
-        .right-column{position:static;border-left:0;padding-left:0;margin-top:36px}
+        .layout{display:flex;flex-direction:column}
+        .main-column{display:contents}
+        .main-column>*{order:1;width:100%;min-width:0}
+        .main-column>.map-controls{order:2}
+        .main-column>#map{order:3}
+        .right-column{order:4;width:100%;min-width:0;position:static;border-left:0;padding-left:0;margin-top:36px}
+        .main-column>section[aria-label="Resource listings"]{order:5}
         .map-controls{margin-top:20px;padding:12px 0}
         .map-controls input[type="search"]{min-height:50px;margin-bottom:12px;font-size:16px;-webkit-appearance:none;appearance:none}
         .map-filters{flex-wrap:wrap;overflow:visible;gap:8px;padding:0}
@@ -185,7 +189,8 @@ const LETTERS = {
   "Community Life":"C","Events":"Ev"
 };
 const isPhone = window.matchMedia("(max-width: 800px)").matches;
-const map = L.map("map").setView([40.8448,-73.8648],isPhone ? 11 : 12);
+const map = L.map("map",{zoomControl:!isPhone}).setView([40.8448,-73.8648],isPhone ? 11 : 12);
+if(isPhone) L.control.zoom({position:"bottomright"}).addTo(map);
 function refreshMapSize(){
   setTimeout(function(){map.invalidateSize();},100);
 }
