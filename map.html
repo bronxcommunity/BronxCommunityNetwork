@@ -24,7 +24,8 @@
       .map-listing .card-tile{background:var(--cream);color:var(--ink);min-height:112px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
       .map-listing .card-tile strong{font-family:var(--serif);font-size:28px;line-height:1}
       .map-listing .card-tile span{color:#374151;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-      .map-listing:focus{outline:2px solid var(--blue);outline-offset:4px}
+      
+      .map-listing > .card-photo{padding:0;overflow:hidden} .card-photo > img{width:100%;height:100%;min-height:112px;object-fit:cover;display:block} .popup-photo{width:100%;max-width:100%;height:150px;object-fit:cover;display:block;margin-bottom:10px} @media (max-width:800px){.card-photo > img{min-height:56px}} .map-listing:focus{outline:2px solid var(--blue);outline-offset:4px}
       .map-actions a{display:inline-block;margin:8px 16px 0 0}
       .pin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900}
       .pin span{transform:rotate(45deg);font-size:12px}
@@ -208,7 +209,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
 }).addTo(map);
 let activeCategory="All";
 let markers=[];
-function esc(value){
+const CATEGORY_PHOTOS={Food:"images/map/food.jpg","Legal Help":"images/map/legal-help.jpg",Housing:"images/map/housing.jpg",Education:"images/map/education.jpg",IDNYC:"images/map/idnyc.jpg"};function esc(value){
   return String(value).replace(/[&<>"']/g,function(ch){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
   });
@@ -235,7 +236,7 @@ function detailLines(place){
   return lines;
 }
 function popupHtml(place){
-  let html='<div class="popup"><p class="eyebrow">'+esc(place.category)+'</p><h3>'+esc(place.name)+"</h3>";
+  let html='<div class="popup">'+(CATEGORY_PHOTOS[place.category]?'<img class="popup-photo" src="'+CATEGORY_PHOTOS[place.category]+'" alt="'+esc(place.category)+' resources" loading="lazy">':'')+'<p class="eyebrow">'+esc(place.category)+'</p><h3>'+esc(place.name)+"</h3>";
   detailLines(place).forEach(function(line){html+="<p>"+line+"</p>";});
   html+='<p><a class="cta" target="_blank" rel="noopener" href="'+directionsUrl(place)+'">Get directions →</a>';
   if(place.official_url) html+=' &nbsp; <a class="cta" target="_blank" rel="noopener" href="'+esc(place.official_url)+'">Official website →</a>';
@@ -273,7 +274,7 @@ function render(){
     const card=document.createElement("article");
     card.className="card map-listing";
     card.tabIndex=0;
-    let html='<div class="card-tile"><strong>'+esc(LETTERS[place.category]||"•")+'</strong><span>'+esc(place.category)+'</span></div><div>';
+    let html=CATEGORY_PHOTOS[place.category]?'<div class="card-tile card-photo"><img src="'+CATEGORY_PHOTOS[place.category]+'" alt="'+esc(place.category)+' resources" loading="lazy"></div><div>':'<div class="card-tile"><strong>'+esc(LETTERS[place.category]||"•")+'</strong><span>'+esc(place.category)+'</span></div><div>';
     html+='<p class="eyebrow">'+esc(place.category)+"</p><h3>"+esc(place.name)+"</h3>";
     detailLines(place).forEach(function(line){html+="<p>"+line+"</p>";});
     html+='<div class="map-actions"><a class="cta" target="_blank" rel="noopener" href="'+directionsUrl(place)+'">Get directions →</a>';
