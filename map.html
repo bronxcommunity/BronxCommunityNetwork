@@ -21,6 +21,9 @@
       #map{height:640px;width:100%;border:1px solid var(--line);z-index:1;margin-top:24px}
       .map-count{margin-top:28px}
       .map-listing{cursor:pointer}
+      .map-listing .card-tile{background:var(--cream);min-height:112px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+      .map-listing .card-tile strong{font-family:var(--serif);font-size:28px;line-height:1}
+      .map-listing .card-tile span{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
       .map-listing:focus{outline:2px solid var(--blue);outline-offset:4px}
       .map-actions a{display:inline-block;margin:8px 16px 0 0}
       .pin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900}
@@ -28,7 +31,47 @@
       .popup h3{margin:0 0 6px}
       .popup p{line-height:1.45;margin:5px 0}
       @media (max-width:800px){
-        #map{height:55vh;min-height:430px}
+        *,*::before,*::after{box-sizing:border-box}
+        html,body{max-width:100%;overflow-x:hidden}
+        .site-header{position:static}
+        .header-inner{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px 8px}
+        .header-inner nav{width:100%;padding:0}
+        body{font-size:17px}
+        .header-inner nav>ul{display:flex;flex-wrap:wrap;gap:10px 18px;padding:10px 0 8px;margin:0}
+        .header-inner nav li{flex:0 0 auto}
+        .header-inner nav a,.header-inner nav summary{font-size:16px;white-space:nowrap}
+        .dropdown-menu{max-width:calc(100vw - 32px)}
+        main{padding:20px 16px 0}
+        .layout{display:block}
+        .main-column,.right-column{width:100%;min-width:0}
+        .right-column{position:static;border-left:0;padding-left:0;margin-top:36px}
+        .map-controls{margin-top:20px;padding:12px 0}
+        .map-controls input[type="search"]{min-height:50px;margin-bottom:12px;font-size:16px;-webkit-appearance:none;appearance:none}
+        .map-filters{flex-wrap:wrap;overflow:visible;gap:8px;padding:0}
+        .map-filters button{min-height:44px;padding:10px 13px;font-size:15px}
+        #map{width:100%;height:58vh;height:58svh;min-height:400px;max-height:540px;margin:18px 0 0}
+        .map-count{margin-top:24px}
+        .card.map-listing{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:20px 0}
+        .map-listing .card-tile{align-self:start;min-height:56px;padding:10px 4px}
+        .map-listing .card-tile strong{font-size:22px}
+        .map-listing .card-tile span{display:none}
+        .map-listing h3{font-size:22px;overflow-wrap:break-word}
+        .map-listing p{font-size:16px;line-height:1.5;overflow-wrap:break-word}
+        .map-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:10px}
+        .map-actions a{margin:0;padding:4px 0}
+        .leaflet-popup-content{width:min(300px,78vw)!important;margin:14px}
+        .popup h3{font-size:20px}
+        .right-column .listing{grid-template-columns:96px minmax(0,1fr);gap:14px}
+        footer,.footer-inner{width:100%}
+        .footer-inner{padding:24px 16px}
+        .socials{gap:10px}
+      }
+      @media (max-width:420px){
+        h1{font-size:36px}
+        .lede{font-size:19px}
+        #map{min-height:360px}
+        .card.map-listing{grid-template-columns:56px minmax(0,1fr);gap:12px}
+        .right-column .listing{grid-template-columns:84px minmax(0,1fr);gap:12px}
       }
     </style>
   </head>
@@ -141,7 +184,14 @@ const LETTERS = {
   "Legal Help":"L","Money & Benefits":"$","Older Adults":"OA","IDNYC":"ID",
   "Community Life":"C","Events":"Ev"
 };
-const map = L.map("map").setView([40.8448,-73.8648],12);
+const isPhone = window.matchMedia("(max-width: 800px)").matches;
+const map = L.map("map").setView([40.8448,-73.8648],isPhone ? 11 : 12);
+function refreshMapSize(){
+  setTimeout(function(){map.invalidateSize();},100);
+}
+window.addEventListener("load",refreshMapSize);
+window.addEventListener("resize",refreshMapSize);
+window.addEventListener("orientationchange",refreshMapSize);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
   maxZoom:19,
   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -208,7 +258,7 @@ function render(){
   cards.innerHTML="";
   document.getElementById("count").textContent=places.length+(places.length===1?" result":" results");
   places.forEach(function(place){
-    const marker=L.marker([place.latitude,place.longitude],{icon:iconFor(place)}).addTo(map).bindPopup(popupHtml(place));
+    const marker=L.marker([place.latitude,place.longitude],{icon:iconFor(place)}).addTo(map).bindPopup(popupHtml(place),{maxWidth:320,autoPanPadding:[24,24],keepInView:true});
     markers.push(marker);
     const card=document.createElement("article");
     card.className="card map-listing";
@@ -247,6 +297,7 @@ categories.forEach(function(category){
 });
 document.getElementById("search").addEventListener("input",render);
 render();
+refreshMapSize();
 </script>
   </body>
 </html>
