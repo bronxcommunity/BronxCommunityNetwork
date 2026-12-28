@@ -31,3 +31,6 @@ function init(){
 function boot(){init();setTimeout(init,700);setTimeout(init,2000);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+
+// Dropdown: heading visible, tap opens dates, closed by default.
+(function(){function fix(){var box=document.getElementById('bcn-deadlines');if(!box||box.dataset.dropdown)return;var h=box.querySelector('h2');if(!h)return;box.dataset.dropdown='1';var det=document.createElement('details');var sum=document.createElement('summary');sum.style.cssText='cursor:pointer;min-height:44px;display:flex;align-items:center;box-sizing:border-box';h.style.margin='0';sum.appendChild(h);det.appendChild(sum);Array.prototype.slice.call(box.children).forEach(function(c){det.appendChild(c);});box.appendChild(det);}function boot(){fix();setTimeout(fix,800);setTimeout(fix,2200);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();})();
