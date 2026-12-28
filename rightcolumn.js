@@ -125,3 +125,29 @@ function init(){
 function boot(){init();setTimeout(init,900);setTimeout(init,2400);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+
+// Neighborhoods nav dropdown next to Resources; search placement fix; List your organization REMOVED (email only).
+(function(){
+var LINKS=[['Mott Haven & Melrose','/neighborhoods/mott-haven-melrose.html'],['Crotona & East Tremont','/neighborhoods/crotona-east-tremont.html'],['Fordham–Kingsbridge & Grand Concourse','/neighborhoods/fordham-kingsbridge-concourse.html'],['North Bronx','/neighborhoods/north-bronx.html']];
+function init(){
+ document.querySelectorAll('.bcn-list-org').forEach(function(a){var p=a.closest('p,section');(p&&p.children.length<=3?p:a).remove();});
+ var es=false;try{es=localStorage.getItem('bcn-lang')==='es';}catch(e){}
+ var nav=document.querySelector('header nav');
+ if(nav&&!nav.querySelector('.bcn-neighborhoods')){
+  var res=null;nav.querySelectorAll('a,button,summary').forEach(function(a){if(!res&&/^(Resources|Recursos)/.test(a.textContent.trim()))res=a;});
+  var det=document.createElement('details');det.className='bcn-neighborhoods';det.style.cssText='display:inline-block;position:relative;margin-left:8px';
+  var sum=document.createElement('summary');sum.textContent=es?'Vecindarios':'Neighborhoods';sum.style.cssText='cursor:pointer;font-weight:700;padding:8px 4px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center';det.appendChild(sum);
+  var menu=document.createElement('div');menu.style.cssText='position:absolute;left:0;top:100%;background:#fff;border:2px solid #0645ad;padding:8px;z-index:50;min-width:240px;max-width:90vw;box-sizing:border-box';
+  LINKS.forEach(function(l){var a=document.createElement('a');a.href=l[1];a.textContent=l[0];a.style.cssText='display:flex;align-items:center;min-height:44px;padding:8px;box-sizing:border-box';menu.appendChild(a);});
+  det.appendChild(menu);
+  var anchor=res?(res.closest('li')||res):null;
+  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(det,anchor.nextSibling);else nav.appendChild(det);
+ }
+ var box=document.getElementById('bcn-site-search');
+ if(box){var f=null;document.querySelectorAll('section,div').forEach(function(el){if(el!==box&&el.querySelector&&el.querySelector('select')&&/I need help with|Necesito ayuda/.test(el.textContent)&&(!f||el.textContent.length<f.textContent.length))f=el;});
+  if(f&&box.previousElementSibling!==f){var wrap=box.parentElement;f.parentNode.insertBefore(box,f.nextSibling);box.style.margin='16px 0';box.style.flex='';if(wrap&&wrap.style.display==='flex'&&wrap.children.length===1){var only=wrap.firstElementChild;only.style.flex='';wrap.replaceWith(only);}}
+  var dl=document.getElementById('bcn-deadlines');if(dl&&dl.previousElementSibling!==box)box.parentNode.insertBefore(dl,box.nextSibling);}
+}
+function boot(){init();setTimeout(init,1000);setTimeout(init,2600);setTimeout(init,4500);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
