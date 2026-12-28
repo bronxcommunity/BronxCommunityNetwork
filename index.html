@@ -64,31 +64,33 @@
 
   <p>Bronx Community Network exists to connect Bronx residents with the resources, events, and opportunities meant to support them, all in one clear, accessible place.</p>
 
-<section class="need-finder" aria-label="I need help with">
+  <section class="need-finder" aria-label="I need help with">
 <h2>I need help with...</h2>
-<div class="need-grid">
-<a class="need-btn" href="/resources/food.html">Food</a>
-<a class="need-btn" href="/resources/housing.html">A place to sleep</a>
-<a class="need-btn" href="/resources/housing.html">Rent help</a>
-<a class="need-btn" href="/resources/health.html">A doctor</a>
-<a class="need-btn" href="/resources/work.html">A job</a>
-<a class="need-btn" href="/resources/education.html">Classes or GED</a>
-<a class="need-btn" href="/resources/legal.html">Legal help</a>
-<a class="need-btn" href="/resources/money.html">Money and benefits</a>
-<a class="need-btn" href="/resources/family.html">Kids and family</a>
-<a class="need-btn" href="/resources/idnyc.html">An ID card</a>
-<a class="need-btn" href="/map">Find help near me</a>
-<a class="need-btn" href="/resources/resources.html">Something else</a>
-</div>
+<label class="need-label" for="needSelect">Choose what you need</label>
+<select id="needSelect" class="need-select" onchange="if(this.value)window.location.href=this.value">
+<option value="">Select one...</option>
+<option value="/resources/food.html">Food</option>
+<option value="/resources/housing.html">A place to sleep</option>
+<option value="/resources/housing.html">Rent help</option>
+<option value="/resources/health.html">A doctor</option>
+<option value="/resources/work.html">A job</option>
+<option value="/resources/education.html">Classes or GED</option>
+<option value="/resources/legal.html">Legal help</option>
+<option value="/resources/money.html">Money and benefits</option>
+<option value="/resources/family.html">Kids and family</option>
+<option value="/resources/idnyc.html">An ID card</option>
+<option value="/map">Find help near me</option>
+<option value="/resources/resources.html">Something else</option>
+</select>
 </section>
 <style>
 .need-finder{margin:24px 0}
-.need-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.need-btn{display:block;padding:16px 12px;border:2px solid var(--ink,#111);border-radius:12px;text-align:center;font-weight:700;text-decoration:none;color:var(--ink,#111);background:var(--cream,#f5efe0)}
-.need-btn:hover{background:var(--blue,#1457a8);color:#fff}
-@media(max-width:800px){.need-grid{grid-template-columns:1fr 1fr}.need-btn{padding:14px 8px}}
+.need-label{display:block;font-weight:800;margin-bottom:8px}
+.need-select{width:100%;max-width:520px;padding:13px 14px;font:inherit;font-size:16px;font-weight:800;border:1px solid var(--ink,#111);border-radius:0;background:#fff;color:var(--ink,#111);cursor:pointer}
+.need-select:focus{outline:2px solid var(--blue,#1457a8);outline-offset:2px}
+@media(max-width:800px){.need-select{max-width:100%;min-height:50px;padding:12px}}
 </style>
-  <section class="parent">
+<section class="parent">
     <article class="card">
       <p class="eyebrow">Legal Help & Immigration</p>
     <h2><a href="/resources/legal.html" style="text-decoration:none">Nonprofits offering free legal help.</a></h2>
