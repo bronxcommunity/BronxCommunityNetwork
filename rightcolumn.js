@@ -242,3 +242,6 @@ h.parentNode.insertBefore(shareRow(title,location.origin+location.pathname+'#'+h
 function boot(){run();[400,1200,2500,5000,8000].forEach(function(ms){setTimeout(run,ms);});setInterval(run,2000);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+
+/* Cards that already had share buttons: hide the extra listing-share row. */
+(function(){function clean(){document.querySelectorAll('main article.card,main section.card').forEach(function(card){var rows=card.querySelectorAll('.bcn-listing-share');var links=card.querySelectorAll('a[href*="wa.me"]');if(rows.length&&links.length>rows.length)rows.forEach(function(r){r.style.display='none';});});}clean();setInterval(clean,1000);})();
