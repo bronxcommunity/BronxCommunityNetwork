@@ -248,3 +248,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* Extra card share row: hide with priority so card CSS cannot override. */
 (function(){function clean(){document.querySelectorAll('main article,main section.card').forEach(function(card){var rows=card.querySelectorAll('.bcn-listing-share');var links=card.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]');if(rows.length&&links.length>rows.length)rows.forEach(function(r){r.style.setProperty('display','none','important');});});}clean();setInterval(clean,500);})();
+
+/* Cards with two share rows (existing + added): keep the existing one only. */
+(function(){function clean(){document.querySelectorAll('main article,main section.card').forEach(function(card){var rows=card.querySelectorAll('.bcn-listing-share');if(rows.length>1)card.querySelectorAll('.bcn-share-row.bcn-listing-share').forEach(function(r){r.style.setProperty('display','none','important');});});}clean();setInterval(clean,500);})();
