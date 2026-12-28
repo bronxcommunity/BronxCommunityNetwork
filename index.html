@@ -64,6 +64,30 @@
 
   <p>Bronx Community Network exists to connect Bronx residents with the resources, events, and opportunities meant to support them, all in one clear, accessible place.</p>
 
+<section class="need-finder" aria-label="I need help with">
+<h2>I need help with...</h2>
+<div class="need-grid">
+<a class="need-btn" href="/resources/food.html">Food</a>
+<a class="need-btn" href="/resources/housing.html">A place to sleep</a>
+<a class="need-btn" href="/resources/housing.html">Rent help</a>
+<a class="need-btn" href="/resources/health.html">A doctor</a>
+<a class="need-btn" href="/resources/work.html">A job</a>
+<a class="need-btn" href="/resources/education.html">Classes or GED</a>
+<a class="need-btn" href="/resources/legal.html">Legal help</a>
+<a class="need-btn" href="/resources/money.html">Money and benefits</a>
+<a class="need-btn" href="/resources/family.html">Kids and family</a>
+<a class="need-btn" href="/resources/idnyc.html">An ID card</a>
+<a class="need-btn" href="/map">Find help near me</a>
+<a class="need-btn" href="/resources/resources.html">Something else</a>
+</div>
+</section>
+<style>
+.need-finder{margin:24px 0}
+.need-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.need-btn{display:block;padding:16px 12px;border:2px solid var(--ink,#111);border-radius:12px;text-align:center;font-weight:700;text-decoration:none;color:var(--ink,#111);background:var(--cream,#f5efe0)}
+.need-btn:hover{background:var(--blue,#1457a8);color:#fff}
+@media(max-width:800px){.need-grid{grid-template-columns:1fr 1fr}.need-btn{padding:14px 8px}}
+</style>
   <section class="parent">
     <article class="card">
       <p class="eyebrow">Legal Help & Immigration</p>
