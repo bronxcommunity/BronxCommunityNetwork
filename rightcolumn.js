@@ -171,3 +171,16 @@ function init(){
 function boot(){init();setTimeout(init,900);setTimeout(init,2400);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+
+// Tidy header nav: consistent spacing/alignment/height, smaller buttons, clean phone wrap.
+(function(){var st=document.createElement('style');st.id='bcn-header-tidy';st.textContent=[
+'header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;box-sizing:border-box;max-width:100%}',
+'header nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:2px 14px;margin-left:auto;max-width:100%;box-sizing:border-box}',
+'header nav a,header nav summary,header nav button{display:inline-flex;align-items:center;min-height:40px;padding:6px 2px;box-sizing:border-box;line-height:1.2;white-space:nowrap}',
+'header nav ul,header nav li{display:flex;align-items:center;flex-wrap:wrap;gap:2px 14px;margin:0;padding:0;list-style:none}',
+'#bcn-lang-toggle{font-size:12px!important;padding:3px 9px!important;margin-left:2px!important;min-height:28px!important}',
+'.bcn-a11y{display:inline-flex;gap:4px;margin-left:2px!important;align-items:center}',
+'.bcn-a11y button{font-size:12px!important;padding:3px 8px!important;min-height:28px!important}',
+'.bcn-neighborhoods{margin-left:0!important}.bcn-neighborhoods summary{font-size:inherit}',
+'@media(max-width:760px){header{gap:4px 12px}header nav{justify-content:flex-start;margin-left:0;gap:0 10px;font-size:15px}header nav a,header nav summary{min-height:38px;padding:5px 1px}}'
+].join('');document.head.appendChild(st);})();
