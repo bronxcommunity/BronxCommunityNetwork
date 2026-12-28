@@ -111,3 +111,17 @@ function init(){
 function boot(){init();setTimeout(init,800);setTimeout(init,2200);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+
+// List your organization: footer (every page) + About page, new tab, Spanish label in ES.
+(function(){
+var URL='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fiyVram19UOnHtO7PYu3EC1OdCHU8JZJicEUgRq5GANUQzI1QUNYVlhNNEVBMk4zQlM3S1RaR0o4UC4u';
+function make(es){var a=document.createElement('a');a.href=URL;a.target='_blank';a.rel='noopener noreferrer';a.className='bcn-list-org';a.textContent=es?'Registra tu organización':'List your organization';return a;}
+function init(){
+ var es=false;try{es=localStorage.getItem('bcn-lang')==='es';}catch(e){}
+ var footer=document.querySelector('footer');
+ if(footer&&!footer.querySelector('.bcn-list-org')){var p=document.createElement('p');p.style.cssText='margin:12px 0';var a=make(es);a.style.cssText='display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;box-sizing:border-box;border:2px solid currentColor;font-weight:700';p.appendChild(a);footer.appendChild(p);}
+ if(/about\.html$/.test(location.pathname)){var main=document.querySelector('main');if(main&&!main.querySelector('.bcn-list-org')){var box=document.createElement('section');box.style.cssText='border:3px solid #0645ad;padding:16px;margin:16px 0;box-sizing:border-box;max-width:100%';var h=document.createElement('h2');h.textContent=es?'Registra tu organización':'List your organization';h.style.margin='0 0 8px';var t=document.createElement('p');t.textContent=es?'¿Tu organización sirve a residentes del Bronx? Envía tu información para aparecer en Bronx Community Network.':'Does your organization serve Bronx residents? Send your information to be listed on Bronx Community Network.';var b=make(es);b.style.cssText='display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;box-sizing:border-box;border:2px solid #0645ad;font-weight:700;text-decoration:none';box.appendChild(h);box.appendChild(t);box.appendChild(b);main.appendChild(box);}}
+}
+function boot(){init();setTimeout(init,900);setTimeout(init,2400);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
