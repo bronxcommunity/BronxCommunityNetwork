@@ -355,3 +355,6 @@ img{max-width:100%}
 .home .footer-inner{padding:16px}
 }
 @media(max-width:480px){.home h1{font-size:34px}}
+.main-column .founder-row{display:flex;align-items:center;gap:16px;margin:16px 0;text-align:left}
+.main-column .founder-row img{width:104px;height:104px;object-fit:cover;border-radius:10px;flex:0 0 auto;margin:0}
+.main-column .founder-row .tagline{margin:0;text-align:left}
