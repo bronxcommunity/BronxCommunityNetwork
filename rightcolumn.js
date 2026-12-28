@@ -77,3 +77,37 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  
 // Ensure search sits next to the finder box itself, not a page container.
 (function(){function fix(){var box=document.getElementById('bcn-site-search');if(!box)return;var f=null;document.querySelectorAll('section,div').forEach(function(el){if(el!==box&&el.querySelector&&el.querySelector('select')&&/I need help with|Necesito ayuda/.test(el.textContent)&&(!f||el.textContent.length<f.textContent.length))f=el;});if(!f||box.previousElementSibling===f)return;var wrap=box.parentElement;f.style.flex='1 1 280px';f.style.minWidth='0';f.style.maxWidth='100%';if(wrap&&wrap.style.display==='flex'&&wrap.contains(f)){wrap.insertBefore(box,f.nextSibling);return;}var w=document.createElement('div');w.style.cssText='display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;max-width:100%;box-sizing:border-box';f.parentNode.insertBefore(w,f);w.appendChild(f);w.appendChild(box);if(wrap&&wrap.children.length===1){var only=wrap.firstElementChild;only.style.flex='';wrap.replaceWith(only);}}function boot(){setTimeout(fix,900);setTimeout(fix,2200);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();})();
+
+// Share button per listing on category pages: WhatsApp prefilled + copy-link fallback, 44px tap.
+(function(){
+function clean(s){return (s||'').replace(/\s+/g,' ').trim();}
+function init(){
+ if(!/^\/resources\//.test(location.pathname))return;
+ var es=false;try{es=localStorage.getItem('bcn-lang')==='es';}catch(e){}
+ var cards=document.querySelectorAll('main article,main section.card,main .resource-card,main .listing-card');
+ cards.forEach(function(card){
+  if(card.querySelector('.bcn-listing-share'))return;
+  if(card.closest('.more-resources,.bcn-shared-more,.right-column,#weekend'))return;
+  var h=card.querySelector('h2,h3');if(!h)return;
+  var name=clean(h.textContent);if(!name||/^(More Resources|Start here|Más recursos|Empieza aquí)$/i.test(name))return;
+  var p=card.querySelector('p');var desc=p?clean(p.textContent):'';
+  var tel=card.querySelector('a[href^="tel:"]');var phone=tel?clean(tel.textContent):'';
+  if(!phone){var m=clean(card.textContent).match(/(?:\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}|311|911|988)/);phone=m?m[0]:'';}
+  var addr='';card.querySelectorAll('p,li,div,span').forEach(function(el){if(!addr&&el.children.length===0){var t=clean(el.textContent);if(/\b(Bronx|New York),? NY\b|\b\d+ [A-Z][A-Za-z]+ (St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Pl|Place|Dr|Drive)\b/.test(t)&&t.length<120)addr=t;}});
+  var page=location.origin+location.pathname;
+  var text=[name,desc,phone?(es?'Teléfono: ':'Phone: ')+phone:'',addr?(es?'Dirección: ':'Address: ')+addr:'',page].filter(Boolean).join('\n');
+  var row=document.createElement('div');row.className='bcn-listing-share';row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;max-width:100%';
+  var wa=document.createElement('a');wa.href='https://wa.me/?text='+encodeURIComponent(text);wa.target='_blank';wa.rel='noopener noreferrer';
+  wa.textContent=es?'Compartir por WhatsApp':'Share on WhatsApp';wa.setAttribute('aria-label',(es?'Compartir por WhatsApp: ':'Share on WhatsApp: ')+name);
+  wa.style.cssText='display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;box-sizing:border-box;border:2px solid #0645ad;font-weight:700;text-decoration:none';
+  var cp=document.createElement('button');cp.type='button';cp.textContent=es?'Copiar enlace':'Copy link';
+  cp.style.cssText='min-height:44px;padding:10px 14px;box-sizing:border-box;border:2px solid #0645ad;background:#fff;font-weight:700;cursor:pointer';
+  cp.addEventListener('click',function(){function done(){cp.textContent=es?'¡Copiado!':'Copied!';setTimeout(function(){cp.textContent=es?'Copiar enlace':'Copy link';},2000);}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});}else fallback();
+   function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){prompt(es?'Copia este texto:':'Copy this text:',text);}ta.remove();}});
+  row.appendChild(wa);row.appendChild(cp);card.appendChild(row);
+ });
+}
+function boot(){init();setTimeout(init,800);setTimeout(init,2200);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
