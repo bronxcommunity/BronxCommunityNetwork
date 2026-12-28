@@ -272,3 +272,9 @@ img{max-width:100%}
 
 
 
+
+/* Finder panel matches Help Now */
+.need-finder{background:var(--ink);color:#fff;padding:16px}
+.need-finder h2{color:#fff;font-size:20px;margin:0 0 6px}
+.need-label{color:#fff}
+.need-select{background:#fff;color:var(--ink);min-width:260px;max-width:100%;box-sizing:border-box}
