@@ -245,3 +245,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* Cards that already had share buttons: hide the extra listing-share row. */
 (function(){function clean(){document.querySelectorAll('main article.card,main section.card').forEach(function(card){var rows=card.querySelectorAll('.bcn-listing-share');var links=card.querySelectorAll('a[href*="wa.me"]');if(rows.length&&links.length>rows.length)rows.forEach(function(r){r.style.display='none';});});}clean();setInterval(clean,1000);})();
+
+/* Extra card share row: hide with priority so card CSS cannot override. */
+(function(){function clean(){document.querySelectorAll('main article,main section.card').forEach(function(card){var rows=card.querySelectorAll('.bcn-listing-share');var links=card.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]');if(rows.length&&links.length>rows.length)rows.forEach(function(r){r.style.setProperty('display','none','important');});});}clean();setInterval(clean,500);})();
