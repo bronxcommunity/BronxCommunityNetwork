@@ -278,3 +278,10 @@ img{max-width:100%}
 .need-finder h2{color:#fff;font-size:20px;margin:0 0 6px}
 .need-label{color:#fff}
 .need-select{background:#fff;color:var(--ink);min-width:260px;max-width:100%;box-sizing:border-box}
+
+/* Finder panel background matches COMMUNITY logo blue */
+.need-finder{background:var(--blue);color:#fff}
+.need-finder h2,.need-label{color:#fff}
+
+
+
