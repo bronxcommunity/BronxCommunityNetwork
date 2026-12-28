@@ -156,3 +156,6 @@ if(t==='Read the full details \u2192')el.textContent='Ver todos los detalles \u2
 function boot(){fix();[300,1000,2500,5000].forEach(function(ms){setTimeout(fix,ms);});setInterval(fix,2000);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+
+/* Logo guard, fast: translator intervals re-translate Community; restore brand promptly. */
+(function(){function fix(){document.querySelectorAll('.logo,.footer-logo').forEach(function(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(/Comunidad|COMUNIDAD/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/COMUNIDAD/g,'COMMUNITY').replace(/Comunidad/g,'Community');}});}fix();setInterval(fix,250);if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(fix,30);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});}})();
