@@ -33,3 +33,47 @@ if(!window.__bcnI18nLoaded&&!document.querySelector('script[src*="i18n-draft.js"
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync);else sync();
 if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(ext,50);}).observe(document.documentElement,{childList:true,subtree:true});}
 })();
+
+// Site search next to the I need help with finder (homepage). Plain synonyms jump to the matching listing/category.
+(function(){
+var INDEX=[
+['Food pantry & groceries','/resources/food.html','pantry food groceries meals hunger snap despensa comida alimentos hambre'],
+['Diapers & essentials','/resources/food.html','diapers baby formula wipes essentials panales pañales bebe bebé'],
+['GED, ESL & classes','/resources/education.html','ged esl english classes school diploma clases escuela ingles inglés'],
+['HEAP, money & benefits','/resources/money.html','heap utilities electric gas bill cash benefits snap dinero beneficios factura'],
+['Free NYC ID card (IDNYC)','/resources/idnyc.html','idnyc id identification card identificacion identificación'],
+['Eviction & housing help','/resources/housing.html','eviction rent landlord housing shelter homeless desalojo renta vivienda refugio'],
+['Legal help & immigration','/resources/legal.html','legal lawyer immigration court abogado inmigracion inmigración corte'],
+['Jobs & training','/resources/work.html','job jobs work training resume empleo trabajo capacitacion capacitación'],
+['Health & clinics','/resources/health.html','health doctor clinic medical mental salud medico médico clinica clínica'],
+['Family, kids & youth','/resources/family.html','family kids children youth childcare familia ninos niños jovenes jóvenes'],
+['Older adults & accessibility','/resources/older-adults.html','senior older adults accessibility disability mayores accesibilidad'],
+['Getting around: bus, subway, Access-A-Ride','/resources/getting-around.html','bus subway transit metrocard access-a-ride transporte autobus autobús'],
+['Community: libraries, parks, boards','/resources/community.html','library libraries parks community board biblioteca parques comunidad'],
+['Bronx Resource Map','/map.html','map near me mapa cerca'],
+['Newsletter signup','/newsletter.html','newsletter email boletin boletín correo'],
+['All resources','/resources/resources.html','resources help ayuda recursos']];
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function matches(q){q=norm(q).trim();if(!q)return[];return INDEX.filter(function(x){return norm(x[0]+' '+x[2]).indexOf(q)>-1||q.split(/\s+/).some(function(w){return w.length>2&&norm(x[2]).indexOf(w)>-1;});});}
+function init(){
+ if(document.getElementById('bcn-site-search'))return;
+ var finder=null;document.querySelectorAll('section,div').forEach(function(el){if(!finder&&el.querySelector&&el.querySelector('select')&&/I need help with|Necesito ayuda/.test(el.textContent))finder=el;});
+ if(!finder)return;
+ var es=false;try{es=localStorage.getItem('bcn-lang')==='es';}catch(e){}
+ var box=document.createElement('section');box.id='bcn-site-search';box.setAttribute('aria-label',es?'Buscar en el sitio':'Site search');
+ box.style.cssText='border:3px solid #0645ad;padding:16px;box-sizing:border-box;max-width:100%;min-width:0;flex:1 1 280px;background:#fff';
+ box.innerHTML='<h2 style="margin:0 0 8px;font-size:1.25rem">'+(es?'Buscar en el sitio':'Search the site')+'</h2><label for="bcn-search-input" style="display:block;margin-bottom:6px">'+(es?'Escribe una palabra, por ejemplo: despensa, GED, HEAP, IDNYC, pañales, desalojo':'Type a word, for example: pantry, GED, HEAP, IDNYC, diapers, eviction')+'</label><form id="bcn-search-form" style="display:flex;gap:8px;flex-wrap:wrap;max-width:100%"><input id="bcn-search-input" type="search" autocomplete="off" placeholder="'+(es?'Buscar…':'Search…')+'" style="flex:1 1 160px;min-width:0;max-width:100%;box-sizing:border-box;padding:10px;font-size:1rem"><button type="submit" style="padding:10px 16px;font-size:1rem;cursor:pointer">'+(es?'Buscar':'Search')+'</button></form><div id="bcn-search-results" aria-live="polite" style="margin-top:10px"></div>';
+ var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;max-width:100%;box-sizing:border-box';
+ finder.parentNode.insertBefore(wrap,finder);finder.style.flex='1 1 280px';finder.style.minWidth='0';finder.style.maxWidth='100%';finder.style.boxSizing='border-box';
+ wrap.appendChild(finder);wrap.appendChild(box);
+ var input=box.querySelector('#bcn-search-input'),res=box.querySelector('#bcn-search-results');
+ function render(){var m=matches(input.value);res.innerHTML='';if(!input.value.trim())return;if(!m.length){res.textContent=es?'Sin resultados. Prueba: despensa, empleo, renta, GED.':'No match. Try: pantry, jobs, rent, GED.';return;}m.slice(0,6).forEach(function(x){var a=document.createElement('a');a.href=x[1];a.textContent=x[0]+' →';a.style.cssText='display:block;padding:8px 0;font-weight:700';res.appendChild(a);});}
+ input.addEventListener('input',render);
+ box.querySelector('#bcn-search-form').addEventListener('submit',function(e){e.preventDefault();var m=matches(input.value);if(m.length)location.href=m[0][1];else render();});
+}
+function boot(){init();setTimeout(init,600);setTimeout(init,1800);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+ 
+// Ensure search sits next to the finder box itself, not a page container.
+(function(){function fix(){var box=document.getElementById('bcn-site-search');if(!box)return;var f=null;document.querySelectorAll('section,div').forEach(function(el){if(el!==box&&el.querySelector&&el.querySelector('select')&&/I need help with|Necesito ayuda/.test(el.textContent)&&(!f||el.textContent.length<f.textContent.length))f=el;});if(!f||box.previousElementSibling===f)return;var wrap=box.parentElement;f.style.flex='1 1 280px';f.style.minWidth='0';f.style.maxWidth='100%';if(wrap&&wrap.style.display==='flex'&&wrap.contains(f)){wrap.insertBefore(box,f.nextSibling);return;}var w=document.createElement('div');w.style.cssText='display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;max-width:100%;box-sizing:border-box';f.parentNode.insertBefore(w,f);w.appendChild(f);w.appendChild(box);if(wrap&&wrap.children.length===1){var only=wrap.firstElementChild;only.style.flex='';wrap.replaceWith(only);}}function boot(){setTimeout(fix,900);setTimeout(fix,2200);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();})();
