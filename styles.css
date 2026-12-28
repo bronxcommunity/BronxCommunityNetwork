@@ -196,6 +196,7 @@ img{max-width:100%}
 
 /* Dropdown menu */
 .dropdown{position:relative}
+.site-header nav ul>li>a,.dropdown summary{display:inline-block;padding:0;margin:0;line-height:1.55;vertical-align:top}
 .dropdown summary{
   font-family:"PT Serif",serif;
   font-weight:700;
@@ -207,7 +208,8 @@ img{max-width:100%}
 .dropdown-menu{
   position:absolute;
   top:100%;
-  left:0;
+  right:0;
+  left:auto;
   background:#fff;
   border:1px solid var(--line);
   border-radius:8px;
@@ -236,6 +238,7 @@ img{max-width:100%}
   .site-header nav{padding:0}
   .site-header nav ul{flex-wrap:wrap;gap:6px 14px;padding:0;margin:0}
   .site-header nav a, .site-header nav summary{font-size:14px}
+  .site-header nav ul>li>a,.site-header nav summary{line-height:1.55;padding:0;margin:0}
   main{padding:20px 16px 0}
   h1{font-size:38px}
   .lede{font-size:19px}
@@ -274,14 +277,15 @@ img{max-width:100%}
 
 
 /* Finder panel matches Help Now */
-.need-finder{background:var(--ink);color:#fff;padding:16px}
+.need-finder{background:transparent;color:var(--ink);border:5px solid var(--blue);padding:16px}
+.need-finder h2,.need-finder label{color:var(--ink)}
 .need-finder h2{color:#fff;font-size:20px;margin:0 0 6px}
 .need-label{color:#fff}
 .need-select{background:#fff;color:var(--ink);min-width:260px;max-width:100%;box-sizing:border-box}
 
-/* Finder panel background matches COMMUNITY logo blue */
-.need-finder{background:var(--blue);color:#fff}
-.need-finder h2,.need-label{color:#fff}
+/* Finder panel: clear with COMMUNITY blue border */
+.need-finder{background:transparent;color:var(--ink);border:5px solid var(--blue)}
+.need-finder h2,.need-label{color:var(--ink)}
 
 
 
