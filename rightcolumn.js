@@ -184,3 +184,61 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 '.bcn-neighborhoods{margin-left:0!important}.bcn-neighborhoods summary{font-size:inherit}',
 '@media(max-width:760px){header{gap:4px 12px}header nav{justify-content:flex-start;margin-left:0;gap:0 10px;font-size:15px}header nav a,header nav summary{min-height:38px;padding:5px 1px}}'
 ].join('');document.head.appendChild(st);})();
+
+/* Resource pages: one More Resources block only; share buttons on every listing section, not only cards. */
+(function(){
+function es(){try{return localStorage.getItem('bcn-lang')==='es';}catch(e){return false;}}
+function slug(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'listing';}
+function shareRow(title,url){
+var row=document.createElement('div');row.className='bcn-share-row bcn-listing-share';
+row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px;';
+var a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(title+' \u2014 '+url);a.target='_blank';a.rel='noopener';
+a.textContent=es()?'Compartir en WhatsApp':'Share on WhatsApp';
+a.setAttribute('aria-label',(es()?'Compartir en WhatsApp: ':'Share on WhatsApp: ')+title);
+var b=document.createElement('button');b.type='button';b.textContent=es()?'Copiar enlace':'Copy link';
+b.setAttribute('aria-label',(es()?'Copiar enlace: ':'Copy link: ')+title);
+[a,b].forEach(function(el){el.style.cssText='display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:2px solid #0645ad;border-radius:999px;background:#fff;color:#0645ad;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;';row.appendChild(el);});
+b.addEventListener('click',function(){
+function done(){b.textContent=es()?'\u00a1Enlace copiado!':'Link copied!';setTimeout(function(){b.textContent=es()?'Copiar enlace':'Copy link';},2000);}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(done);else done();
+});
+return row;
+}
+function dedupeMore(){
+var blocks=[];
+document.querySelectorAll('main section,.main-column section,main .more-resources,main .bcn-shared-more').forEach(function(sec){
+if(blocks.indexOf(sec)>-1)return;
+var eye=sec.querySelector(':scope > .eyebrow');
+var head=sec.querySelector(':scope > h2');
+var et=eye?eye.textContent.trim():'',ht=head?head.textContent.trim():'';
+if(sec.classList.contains('more-resources')||sec.classList.contains('bcn-shared-more')||/^(More Resources|M\u00e1s recursos)$/i.test(et)||/^(Start here|Empieza aqu\u00ed)$/i.test(ht))blocks.push(sec);
+});
+blocks.slice(1).forEach(function(sec){sec.remove();});
+}
+function run(){
+if(!/\/resources\//.test(location.pathname))return;
+dedupeMore();
+document.querySelectorAll('.bcn-listing-share').forEach(function(row){
+var a=row.querySelector('a'),b=row.querySelector('button');
+if(a)a.textContent=es()?'Compartir en WhatsApp':'Share on WhatsApp';
+if(b&&!/copied|copiado/i.test(b.textContent))b.textContent=es()?'Copiar enlace':'Copy link';
+});
+document.querySelectorAll('main article.card,main section.card').forEach(function(card){
+if(card.querySelector('.bcn-share-row,.bcn-share'))return;
+var h=card.querySelector('h2,h3');if(!h)return;
+var link=card.querySelector('a[href]');
+card.appendChild(shareRow(h.textContent.trim(),link?link.href:location.href.split('#')[0]));
+});
+document.querySelectorAll('.main-column h2,main > h2').forEach(function(h){
+if(h.closest('article.card,section.card,.more-resources,.bcn-shared-more,aside,.right-column,header,footer,#weekend,#bcn-weekend'))return;
+var title=h.textContent.trim();
+if(!title||/^(Start here|Empieza aqu\u00ed|More Resources|M\u00e1s recursos|Check out|Conoce|This weekend|Este fin|Get Bronx|Recibe|Looking for help|Need help|\u00bfNecesitas ayuda|Find resources|Encuentra recursos)/i.test(title))return;
+var next=h.nextElementSibling;
+if(next&&next.classList&&next.classList.contains('bcn-listing-share'))return;
+if(!h.id){var base=slug(title),id=base,i=2;while(document.getElementById(id)){id=base+'-'+i;i++;}h.id=id;}
+h.parentNode.insertBefore(shareRow(title,location.origin+location.pathname+'#'+h.id),h.nextSibling);
+});
+}
+function boot(){run();[400,1200,2500,5000,8000].forEach(function(ms){setTimeout(run,ms);});setInterval(run,2000);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
