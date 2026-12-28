@@ -60,6 +60,24 @@ function bcnSetLang(lang){
  if(!document.documentElement.dataset.bcnTitleEn)document.documentElement.dataset.bcnTitleEn=document.title;
  document.title=(lang==='es')?bcnTranslateString(document.documentElement.dataset.bcnTitleEn):document.documentElement.dataset.bcnTitleEn;
  var b=document.getElementById('bcn-lang-toggle');
+// Toggle next to Resources menu tab, smaller to fit nav on desktop/phone; logo stays Bronx Community Network; remaining homepage strings.
+(function(){
+var FIX={'A free photo ID for any New Yorker 10 and up, no matter their immigration status.':'Una identificación con foto gratuita para cualquier neoyorquino de 10 años en adelante, sin importar su estatus migratorio.','Read the full details →':'Ver todos los detalles →','Read the full details':'Ver todos los detalles','Visit website':'Visitar el sitio web','Visit Website':'Visitar el sitio web','Learn more':'Más información','Learn More':'Más información','Get help':'Obtener ayuda','Apply now':'Solicitar ahora','Apply Now':'Solicitar ahora','Check eligibility':'Verificar elegibilidad','Find a location':'Buscar una ubicación','Opening hours':'Horario de atención','Phone':'Teléfono','Previous newsletters':'Boletines anteriores'};
+function place(){
+ var b=document.getElementById('bcn-lang-toggle');if(!b)return;
+ b.style.cssText='font-size:13px;line-height:1;padding:4px 10px;margin-left:8px;border-radius:999px;white-space:nowrap;vertical-align:middle';
+ var links=document.querySelectorAll('header nav a');
+ for(var i=0;i<links.length;i++){if(/^(Resources|Recursos)$/.test(links[i].textContent.trim())){var host=links[i].closest('li')||links[i];if(host.nextSibling!==b)host.parentNode.insertBefore(b,host.nextSibling);break;}}
+}
+function fix(){
+ place();
+ document.querySelectorAll('header .logo,header a[href="/"],header a[href="index.html"],header a[href="/index.html"]').forEach(function(a){a.childNodes.forEach(function(n){if(n.nodeType===3)n.nodeValue=n.nodeValue.replace(/COMUNIDAD/g,'COMMUNITY').replace(/Comunidad/g,'Community');});a.querySelectorAll('*').forEach(function(e){if(e.children.length===0)e.textContent=e.textContent.replace(/COMUNIDAD/g,'COMMUNITY');});});
+ var es=false;try{es=localStorage.getItem('bcn-lang')==='es';}catch(e){}
+ if(es&&document.body){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(function(n){var t=n.nodeValue.trim();if(FIX[t])n.nodeValue=n.nodeValue.replace(t,FIX[t]);});}
+}
+function init(){fix();setTimeout(fix,300);setTimeout(fix,1200);document.addEventListener('click',function(e){if(e.target&&e.target.id==='bcn-lang-toggle')setTimeout(fix,80);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
  if(b){b.textContent='EN / ES';b.setAttribute('aria-label',lang==='es'?'Switch to English':'Cambiar a español');b.setAttribute('aria-pressed',lang==='es'?'true':'false');}
  try{localStorage.setItem('bcn-lang',lang);}catch(e){}
  bcnApplying=false;
