@@ -10,3 +10,23 @@ document.getElementById("weekend").innerHTML = `
 </aside>`;
 // Load ES/EN toggle on every page that loads weekend.js (guard prevents duplicates on homepage).
 (function(){if(window.__bcnI18nLoaded||document.querySelector('script[src*="i18n-draft.js"]'))return;var s=document.createElement('script');s.src='/i18n-draft.js';document.head.appendChild(s);})();
+// Unified site rules (homepage template): right column order/style, external links in new tab, newsletter page link, no repetitive newsletter block.
+(function(){
+function ext(root){(root.querySelectorAll?root:document).querySelectorAll('a[href],form[action]').forEach(function(el){var u=el.href||el.action;try{var x=new URL(u,location.href);if(/^https?:$/.test(x.protocol)&&x.hostname!==location.hostname){el.target='_blank';if(el.tagName==='A')el.rel='noopener noreferrer';}}catch(e){}});}
+function run(){
+ document.querySelectorAll('header nav a,footer nav a').forEach(function(a){if(/^(Newsletter|Boletín)$/.test(a.textContent.trim())){a.href='/newsletter.html';a.removeAttribute('target');a.removeAttribute('rel');}});
+ if(!/newsletter\.html$/.test(location.pathname)){document.querySelectorAll('.newsletter-cta,.newsletter-block,.newsletter-signup').forEach(function(e){e.remove();});document.querySelectorAll('h2,h3').forEach(function(h){if(/Get Bronx resources by email|Recibe recursos del Bronx/.test(h.textContent)){var b=h.closest('section,article,aside,div');if(b&&!b.classList.contains('layout')&&!b.classList.contains('right-column'))b.remove();}});}
+ var w=document.getElementById('weekend');
+ if(w&&w.parentElement&&!w.parentElement.dataset.bcnUnified){
+  var col=w.parentElement;col.dataset.bcnUnified='1';col.classList.add('right-column');
+  var st=document.createElement('style');st.textContent='.right-column{display:flex;flex-direction:column;gap:20px}.right-column>*{margin-top:0!important;margin-bottom:0!important}';document.head.appendChild(st);
+  Array.prototype.slice.call(col.children).forEach(function(c){if(c!==w&&c.tagName!=='SCRIPT')c.remove();});
+  var help=document.createElement('aside');help.className='helpnow';help.innerHTML='<h2>Looking for help right now?</h2><a class="gold-btn" href="/resources/resources.html">FIND RESOURCES →</a>';
+  var map=document.createElement('aside');map.className='helpnow';map.innerHTML='<p class="eyebrow">Map</p><h2>Bronx Resource Map</h2><p>Find verified housing, food, health, work, education, family, legal help, money and benefits, older adults, getting around, and community resources near you.</p><a class="gold-btn" href="/map">Open the map →</a>';
+  col.appendChild(help);col.appendChild(map);
+ }
+ ext(document);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){ext(document);},50);}).observe(document.documentElement,{childList:true,subtree:true});}
+})();
