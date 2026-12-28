@@ -136,3 +136,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 function run(){try{if(localStorage.getItem('bcn-lang')!=='es')return;}catch(e){return;}if(!document.body)return;document.querySelectorAll('input[placeholder]').forEach(function(i){P.forEach(function(x){if(i.placeholder.indexOf(x[0])>-1)i.placeholder=i.placeholder.split(x[0]).join(x[1]);});});var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(function(n){var p=n.parentElement;if(p&&/SCRIPT|STYLE|TEXTAREA/.test(p.tagName))return;var v=n.nodeValue,o=v;P.forEach(function(x){if(v.indexOf(x[0])>-1)v=v.split(x[0]).join(x[1]);});if(v!==o)n.nodeValue=v;});}
 function init(){run();setTimeout(run,600);setTimeout(run,2000);document.addEventListener('click',function(e){if(e.target&&e.target.id==='bcn-lang-toggle')setTimeout(run,200);});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
+
+/* Brand stays BRONX COMMUNITY NETWORK in ES; homepage IDNYC card description in ES. */
+(function(){
+function fix(){
+var es=false;try{es=localStorage.getItem('bcn-lang')==='es';}catch(e){}
+document.querySelectorAll('.logo,.footer-logo').forEach(function(el){
+var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){if(/Comunidad|COMUNIDAD/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/COMUNIDAD/g,'COMMUNITY').replace(/Comunidad/g,'Community');}
+});
+if(!es)return;
+document.querySelectorAll('p,a').forEach(function(el){
+if(el.children.length)return;
+var t=el.textContent.trim();
+if(t==='A free photo ID for any New Yorker age 10 and up, no matter your immigration status.')el.textContent='Una identificaci\u00f3n con foto gratuita para cualquier neoyorquino de 10 a\u00f1os en adelante, sin importar su estatus migratorio.';
+if(t==='Read the full details \u2192')el.textContent='Ver todos los detalles \u2192';
+});
+}
+function boot(){fix();[300,1000,2500,5000].forEach(function(ms){setTimeout(fix,ms);});setInterval(fix,2000);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
