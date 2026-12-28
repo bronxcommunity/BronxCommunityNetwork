@@ -213,7 +213,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
 }).addTo(map);
 let activeCategory="All";
 let markers=[];
-const CATEGORY_PHOTOS={Food:"images/map/food.jpg","Legal Help":"images/map/legal-help.jpg",Housing:"images/map/housing.jpg",Education:"images/map/education.jpg",IDNYC:"images/map/idnyc.jpg"};function esc(value){
+const CATEGORY_PHOTOS={Food:"images/map/food.jpg","Legal Help":"images/map/legal-help.jpg",Housing:"images/map/housing.jpg",Education:"images/map/education.jpg",IDNYC:"images/map/idnyc.jpg",Health:"images/map/health.jpg",Work:"images/map/work.jpg",Family:"images/map/family.jpg","Money & Benefits":"images/map/money-benefits.jpg","Older Adults":"images/map/older-adults.jpg","Community Life":"images/map/community-life.jpg",Events:"images/map/events.jpg"};function esc(value){
   return String(value).replace(/[&<>"']/g,function(ch){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
   });
