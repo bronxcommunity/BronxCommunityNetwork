@@ -289,3 +289,63 @@ img{max-width:100%}
 
 
 
+
+
+/* Homepage: compact, uncrowded layout (scoped to body.home) */
+.home main{padding:18px 32px 0}
+.home h1{margin:2px 0 6px}
+.home .lede{margin:0 0 10px;line-height:1.35}
+.home .thick-rule{margin:14px 0}
+.home .main-column>p{margin:0 0 10px;line-height:1.5}
+.home .layout{gap:24px}
+.home .right-column{padding-left:20px}
+.home .main-column>section{margin:22px 0}
+.home .eyebrow{margin-bottom:6px}
+.home section h2{margin-bottom:8px}
+.home .card{grid-template-columns:104px 1fr;gap:16px;padding:16px 0}
+.home .card .foto{height:104px}
+.home .card h3{margin:2px 0 6px}
+.home .card p{margin:0 0 6px;line-height:1.45}
+.home .parent{gap:16px;padding:0}
+.home .parent .card{display:block;padding:0}
+.home .parent .card img{height:150px;margin-bottom:10px}
+.home .parent .card h3{margin:0 0 6px}
+.home .parent .card p{margin:0 0 8px}
+.home .cta{display:inline-flex;align-items:center;min-height:44px;padding:6px 2px}
+.home .need-finder{margin:16px 0 20px;padding:14px 16px;border:5px solid var(--blue);background:transparent}
+.home .need-finder h2{margin:0 0 4px}
+.home .need-finder p{margin:0 0 10px;line-height:1.45}
+.home .need-label{margin-bottom:6px}
+.home .need-select{min-height:44px;padding:10px 12px}
+.home .helpnow{padding:16px;margin-bottom:14px}
+.home .helpnow h2{margin-bottom:10px}
+.home .gold-btn{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box}
+.home .weekend{margin-bottom:16px}
+.home .weekend h2{margin-bottom:8px}
+.home .listing{padding:6px 0}
+.home .mapcard{margin-top:16px}
+.home .mapcard h2{margin-bottom:8px}
+.home .mapcard p{margin:0 0 10px;line-height:1.45}
+.home footer{margin-top:36px}
+.home .footer-inner{padding:18px 32px}
+@media(max-width:800px){
+.home main{padding:14px 16px 0}
+.home h1{font-size:36px;margin:0 0 6px}
+.home .lede{font-size:19px;margin-bottom:8px}
+.home .thick-rule{margin:12px 0}
+.home .site-header nav a,.home .site-header nav summary{display:inline-flex;align-items:center;min-height:44px}
+.home .layout{gap:20px}
+.home .right-column{padding-left:0}
+.home .main-column>section{margin:18px 0}
+.home .card{grid-template-columns:84px 1fr;gap:12px;padding:14px 0}
+.home .card .foto{height:84px}
+.home .parent{grid-template-columns:1fr;gap:14px}
+.home .parent .card{padding:0}
+.home .parent .card img{height:120px}
+.home .need-finder{margin:14px 0 18px;padding:12px 14px}
+.home .need-select{width:100%;min-width:0;min-height:48px}
+.home .helpnow{padding:16px}
+.home footer{margin-top:28px}
+.home .footer-inner{padding:16px}
+}
+@media(max-width:480px){.home h1{font-size:34px}}
