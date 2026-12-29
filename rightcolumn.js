@@ -115,7 +115,7 @@ function slug(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f
 function dedupeMore(){
 var blocks=[];
 document.querySelectorAll('main section,.main-column section,main .more-resources,main .bcn-shared-more').forEach(function(sec){
-if(blocks.indexOf(sec)>-1)return;
+if(blocks.indexOf(sec)>-1)return;if(sec.closest('.bcn-shared-more')&&!sec.classList.contains('bcn-shared-more'))return;if(sec.closest('.more-resources')&&!sec.classList.contains('more-resources'))return;
 var eye=sec.querySelector(':scope > .eyebrow');
 var head=sec.querySelector(':scope > h2');
 var et=eye?eye.textContent.trim():'',ht=head?head.textContent.trim():'';
@@ -124,7 +124,7 @@ if(sec.classList.contains('more-resources')||sec.classList.contains('bcn-shared-
 blocks.slice(1).forEach(function(sec){sec.remove();});
 }
 function run(){
-if(!/\/resources\//.test(location.pathname))return;
+if(!/\/(resources|neighborhoods)\//.test(location.pathname))return;
 dedupeMore();
 }
 function boot(){run();[400,1200,2500,5000,8000].forEach(function(ms){setTimeout(run,ms);});setInterval(run,2000);}
