@@ -190,7 +190,7 @@ function tidy(){
   document.querySelectorAll('.bcn-neighborhoods').forEach(function(d){d.removeAttribute('style');var s=d.querySelector('summary');if(s){s.removeAttribute('style');var t=s.textContent.trim();if(t&&t.slice(-1)!=='\u25be')s.textContent=t+' \u25be';}});
   var lang=document.getElementById('bcn-lang-toggle');if(lang)lang.removeAttribute('style');
   /* Right column: neighborhood/map pages get the same Weekend + Help + Map stack */
-  var aside=document.querySelector('.layout>aside');
+  var aside=document.querySelector('aside.right_column')||document.querySelector('main aside')||document.querySelector('aside');
   if(aside&&!aside.classList.contains('right_column'))aside.classList.add('right_column');
   if(aside&&!/This Weekend|Este fin de semana/.test(aside.textContent)&&!aside.dataset.bcnUnified){
     aside.dataset.bcnUnified='1';
@@ -212,13 +212,13 @@ tidy();document.addEventListener('DOMContentLoaded',tidy);
 (function(){
 function build(){
   if(window.__bcnAsideBuilt&&Date.now()-window.__bcnAsideBuilt<2500)return;
-  var aside=document.querySelector('.layout>aside');
+  var aside=document.querySelector('aside.right_column')||document.querySelector('main aside')||document.querySelector('aside');
   if(!aside||document.getElementById('weekend'))return;
   window.__bcnAsideBuilt=Date.now();
   aside.classList.add('right_column');
   delete aside.dataset.bcnUnified;
   aside.innerHTML='<div id="weekend"></div>';
-  var s=document.createElement('script');s.src='/weekend.js?v=20261228-unify5';document.body.appendChild(s);
+  var s=document.createElement('script');s.src='/weekend.js?v=20261228-unify6';document.body.appendChild(s);
 }
 build();document.addEventListener('DOMContentLoaded',build);
 [800,2000,4000,6500,9000].forEach(function(ms){setTimeout(build,ms);});
