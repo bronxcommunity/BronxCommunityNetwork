@@ -206,3 +206,20 @@ function tidy(){
 tidy();document.addEventListener('DOMContentLoaded',tidy);
 [600,1600,3200,5200].forEach(function(ms){setTimeout(tidy,ms);});
 })();
+
+/* Neighborhood pages ship only a map card in the aside and no #weekend:
+   build the same Weekend + Help + Map stack every other page gets. */
+(function(){
+function build(){
+  if(window.__bcnAsideBuilt)return;
+  var aside=document.querySelector('.layout>aside');
+  if(!aside||document.getElementById('weekend'))return;
+  window.__bcnAsideBuilt=1;
+  aside.classList.add('right_column');
+  delete aside.dataset.bcnUnified;
+  aside.innerHTML='<div id="weekend"></div>';
+  var s=document.createElement('script');s.src='/weekend.js?v=20261228-unify4';document.body.appendChild(s);
+}
+build();document.addEventListener('DOMContentLoaded',build);
+[800,2000,4000].forEach(function(ms){setTimeout(build,ms);});
+})();
