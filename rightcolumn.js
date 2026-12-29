@@ -192,7 +192,7 @@ function tidy(){
   /* Right column: neighborhood/map pages get the same Weekend + Help + Map stack */
   var aside=document.querySelector('aside.right_column')||document.querySelector('main aside')||document.querySelector('aside');
   if(aside&&!aside.classList.contains('right_column'))aside.classList.add('right_column');
-  if(aside&&!/This Weekend|Este fin de semana/.test(aside.textContent)&&!aside.dataset.bcnUnified){
+  if(false&&aside){
     aside.dataset.bcnUnified='1';
     fetch('/index.html').then(function(r){return r.text();}).then(function(html){
       var doc=new DOMParser().parseFromString(html,'text/html');
@@ -218,8 +218,8 @@ function build(){
   aside.classList.add('right_column');
   delete aside.dataset.bcnUnified;
   aside.innerHTML='<div id="weekend"></div>';
-  var s=document.createElement('script');s.src='/weekend.js?v=20261228-unify6';document.body.appendChild(s);
+  var s=document.createElement('script');s.src='/weekend.js?v=20261228-unify7';document.body.appendChild(s);
 }
 build();document.addEventListener('DOMContentLoaded',build);
-[800,2000,4000,6500,9000].forEach(function(ms){setTimeout(build,ms);});
+[800,2000,4000,6500,9000].forEach(function(ms){setTimeout(build,ms);});var iv=setInterval(build,3000);setTimeout(function(){clearInterval(iv);},30000);
 })();
