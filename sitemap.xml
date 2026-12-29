@@ -17,4 +17,34 @@
 <url><loc>https://bronxcommunity.net/resources/community</loc></url>
 <url><loc>https://bronxcommunity.net/resources/thisweekend</loc></url>
 <url><loc>https://bronxcommunity.net/resources/resources</loc></url>
+  <url>
+    <loc>https://bronxcommunity.net/neighborhoods/crotona-east-tremont</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bronxcommunity.net/neighborhoods/fordham-kingsbridge-concourse</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bronxcommunity.net/neighborhoods/mott-haven-melrose</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bronxcommunity.net/neighborhoods/north-bronx</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bronxcommunity.net/newsletter</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
