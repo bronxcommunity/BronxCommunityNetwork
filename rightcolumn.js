@@ -176,3 +176,4 @@ var/**/n=0;function/**/tick(){normalize();if(++n<24)setTimeout(tick,500);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else/**/tick();
 })();
 (function(){var/**/n=0;function/**/clean(){document.querySelectorAll('[data-bcn-all="1"]').forEach(function(b){b.querySelectorAll('article.card:not([data-bcn-cat])').forEach(function(a){a.remove();});});if(++n<30)setTimeout(clean,500);}clean();})();
+(function(){var/**/n=0;function/**/wrap(){document.querySelectorAll('article.card[data-bcn-cat]').forEach(function(a){if(a.querySelector(':scope > div'))return;var/**/d=document.createElement('div');Array.prototype.slice.call(a.childNodes).forEach(function(ch){if(!(ch.tagName==='IMG'))d.appendChild(ch);});a.appendChild(d);});if(++n<30)setTimeout(wrap,500);}wrap();})();
