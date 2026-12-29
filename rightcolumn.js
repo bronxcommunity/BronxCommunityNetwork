@@ -152,7 +152,7 @@ function/**/findBlocks(){var/**/out=[];document.querySelectorAll('section,aside,
 function/**/card(c){var/**/a=document.createElement('article');a.className='card';a.setAttribute('data-bcn-cat',c[1]);a.innerHTML='<p class="eyebrow"></p><h3><a></a></h3><p></p><p><a class="btn">Open</a></p>';var/**/ps=a.querySelectorAll('p');ps[0].textContent=c[0].toUpperCase();var/**/link=a.querySelector('h3 a');link.href=c[1];link.textContent=c[0];ps[1].textContent=c[2];ps[2].querySelector('a').href=c[1];fetch(c[1]).then(function(r){return/**/r.text();}).then(function(t){var/**/d=(new/**/DOMParser()).parseFromString(t,'text/html');var/**/im=d.querySelector('main img');if(im&&im.getAttribute('src')){var/**/img=document.createElement('img');img.src=im.getAttribute('src');img.alt=c[0];img.loading='lazy';a.insertBefore(img,a.firstChild);}}).catch(function(){});return/**/a;}
 function/**/normalize(){
 var/**/blocks=findBlocks();
-if(blocks.length){
+if(blocks.length&&!/^\/(index\.html)?$/.test(location.pathname)){/* homepage only: keep original 4 side cards (IDNYC, Legal, Jobs, More Resources); other pages keep one 12-card block */
 var/**/keep=blocks.filter(function(b){return/**/!!b.closest('aside');})[0]||blocks[0];
 blocks.forEach(function(b){if(b!==keep)b.remove();});
 if(keep.getAttribute('data-bcn-all')!=='1'){
