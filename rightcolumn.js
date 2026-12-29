@@ -132,3 +132,46 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 
+// BCN follow-up: one More Resources block, all dropdown categories, visible alphabetical By Neighborhoods.
+(function(){
+var/**/CATS=[
+['Legal & Immigration','/resources/legal','Free legal help, immigration support, and know-your-rights resources.'],
+['IDNYC','/resources/idnyc','Apply for or renew your free New York City identification card.'],
+['Housing & Shelter','/resources/housing','Emergency shelter, rent help, housing lotteries, and tenant rights.'],
+['Food & Essentials','/resources/food','Food pantries, free meals, SNAP, and everyday essentials.'],
+['Jobs','/resources/work','Job search help, training, and career support.'],
+['Education & Learning','/resources/education','Schools, adult learning, libraries, and training programs.'],
+['Health & Wellness','/resources/health','Clinics, mental health, health insurance, and wellness support.'],
+['Money & Benefits','/resources/money','Benefits, cash assistance, tax help, and financial support.'],
+['Family, Kids & Youth','/resources/family','Child care, youth programs, and family support.'],
+['Older Adults & Accessibility','/resources/older-adults','Senior services, accessibility help, and caregiver support.'],
+['Getting Around','/resources/getting-around','Transit, reduced fare, Access-A-Ride, and travel help.'],
+['Community','/resources/community','Neighborhood groups, volunteering, and local programs.']];
+function/**/norm(s){return/**/(s||'').replace(/\s+/g,' ').trim().toLowerCase();}
+function/**/findBlocks(){var/**/out=[];document.querySelectorAll('section,aside,div').forEach(function(el){var/**/eye=el.querySelector(':scope > .eyebrow');var/**/h=el.querySelector(':scope > h2');if(eye&&h&&norm(eye.textContent)==='more resources'&&norm(h.textContent)==='start here')out.push(el);});return/**/out;}
+function/**/card(c){var/**/a=document.createElement('article');a.className='card';a.setAttribute('data-bcn-cat',c[1]);a.innerHTML='<p class="eyebrow"></p><h3><a></a></h3><p></p><p><a class="btn">Open</a></p>';var/**/ps=a.querySelectorAll('p');ps[0].textContent=c[0].toUpperCase();var/**/link=a.querySelector('h3 a');link.href=c[1];link.textContent=c[0];ps[1].textContent=c[2];ps[2].querySelector('a').href=c[1];fetch(c[1]).then(function(r){return/**/r.text();}).then(function(t){var/**/d=(new/**/DOMParser()).parseFromString(t,'text/html');var/**/im=d.querySelector('main img');if(im&&im.getAttribute('src')){var/**/img=document.createElement('img');img.src=im.getAttribute('src');img.alt=c[0];img.loading='lazy';a.insertBefore(img,a.firstChild);}}).catch(function(){});return/**/a;}
+function/**/normalize(){
+var/**/blocks=findBlocks();
+if(blocks.length){
+var/**/keep=blocks.filter(function(b){return/**/!!b.closest('aside');})[0]||blocks[0];
+blocks.forEach(function(b){if(b!==keep)b.remove();});
+if(keep.getAttribute('data-bcn-all')!=='1'){
+keep.setAttribute('data-bcn-all','1');
+var/**/grid=keep.querySelector('.cards')||keep;
+var/**/fresh=document.createElement('div');fresh.className='cards';
+CATS.forEach(function(c){fresh.appendChild(card(c));});
+if(grid===keep)keep.appendChild(fresh);else/**/grid.replaceWith(fresh);
+}}
+document.querySelectorAll('.bcn-by-neighborhoods').forEach(function(box){
+var/**/det=box.tagName==='DETAILS'?box:box.querySelector('details');if(det)det.open=true;
+var/**/list=box.querySelector('ul');if(!list)return;
+var/**/seen={};Array.prototype.slice.call(list.children).forEach(function(li){var/**/a=li.querySelector('a');var/**/k=a?a.getAttribute('href'):li.textContent;if(seen[k])li.remove();else/**/seen[k]=1;});
+Array.prototype.slice.call(list.children).sort(function(x,y){return/**/x.textContent.trim().localeCompare(y.textContent.trim());}).forEach(function(li){list.appendChild(li);});
+});
+var/**/ups=document.querySelectorAll('.last-updated');
+if(ups.length){ups.forEach(function(u,i){if(i>0)u.remove();});var/**/h1=document.querySelector('main h1');if(h1){var/**/intro=h1.nextElementSibling;while(intro&&(intro===ups[0]||intro.tagName!=='P'))intro=intro.nextElementSibling;var/**/anchor=intro||h1;if(anchor.nextElementSibling!==ups[0])anchor.after(ups[0]);}}
+if(/neighborhoods/.test(location.pathname)){var/**/layout=document.querySelector('main.layout,main .layout');var/**/aside=document.querySelector('main aside');if(layout&&!aside){aside=document.createElement('aside');layout.appendChild(aside);}if(aside&&!aside.querySelector('#weekend')){var/**/w=document.createElement('div');w.id='weekend';aside.insertBefore(w,aside.firstChild);}}
+}
+var/**/n=0;function/**/tick(){normalize();if(++n<24)setTimeout(tick,500);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else/**/tick();
+})();
