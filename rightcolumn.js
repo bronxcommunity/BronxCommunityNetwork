@@ -74,12 +74,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){var st=document.createElement('style');st.id='bcn-header-tidy';st.textContent=[
 'header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;box-sizing:border-box;max-width:100%}',
 'header nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:2px 14px;margin-left:auto;max-width:100%;box-sizing:border-box}',
-'header nav a,header nav summary,header nav button{display:inline-flex;align-items:center;min-height:40px;padding:6px 2px;box-sizing:border-box;line-height:1.2;white-space:nowrap}',
+'header nav a,header nav summary,header nav button{display:inline-flex;align-items:center;min-height:40px;padding:6px 2px;box-sizing:border-box;line-height:1.2;white-space:nowrap;font-family:"PT Serif",Georgia,serif!important;font-size:14px!important;font-weight:700!important}',
 'header nav ul,header nav li{display:flex;align-items:center;flex-wrap:wrap;gap:2px 14px;margin:0;padding:0;list-style:none}',
-'#bcn-lang-toggle{font-size:12px!important;padding:3px 9px!important;margin-left:2px!important;min-height:28px!important}',
+'header nav #bcn-lang-toggle{font-size:14px!important;font-family:"PT Serif",Georgia,serif!important;font-weight:700!important;padding:3px 9px!important;margin-left:2px!important;min-height:28px!important}',
 
 
-'.bcn-neighborhoods{margin-left:0!important}.bcn-neighborhoods summary{font-family:"PT Serif",Georgia,serif;font-weight:700;font-size:inherit;color:inherit;padding:6px 2px!important;min-height:40px!important}',
+'.bcn-neighborhoods{margin-left:0!important}.bcn-neighborhoods summary{font-family:"PT Serif",Georgia,serif;font-weight:700;font-size:14px!important;color:inherit;padding:6px 2px!important;min-height:40px!important}',
 '@media(max-width:760px){header{gap:4px 12px}header nav{justify-content:flex-start;margin-left:0;gap:0 5px;flex-wrap:nowrap;max-width:100%}header nav ul,header nav li{flex-wrap:nowrap;gap:0 5px}header nav a,header nav summary{font-size:clamp(8.5px,2.55vw,13px);min-height:34px;padding:4px 0}header nav .bcn-neighborhoods summary{padding:4px 0!important;min-height:34px!important}header nav #bcn-lang-toggle{font-size:clamp(8px,2.2vw,11px)!important;padding:2px 6px!important;margin-left:0!important;min-height:24px!important;flex:none}}'
 ].join('');document.head.appendChild(st);})();
 
