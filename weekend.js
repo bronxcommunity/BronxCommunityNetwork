@@ -36,17 +36,17 @@ if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t
 (function(){if(window.__bcnSharedLoaded||document.querySelector('script[src*="rightcolumn.js"]'))return;var s=document.createElement('script');s.src='/rightcolumn.js';document.head.appendChild(s);})();
 
 // Cache-busted reload of shared files so dictionary/layout updates go live immediately.
-(function(){var st=document.createElement('style');st.textContent='section.card.resource-card{display:block!important}#bcn-lang-toggle{margin-left:8px!important;font-size:13px!important;padding:4px 10px!important}';document.head.appendChild(st);['/i18n-draft.js?v=20261228f','/rightcolumn.js?v=20261228-unify4'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s);});})();
+(function(){var st=document.createElement('style');st.textContent='section.card.resource-card{display:block!important}#bcn-lang-toggle{margin-left:8px!important;font-size:13px!important;padding:4px 10px!important}';document.head.appendChild(st);['/i18n-draft.js?v=20261228f','/rightcolumn.js?v=20261228-unify5'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s);});})();
 
 // Fresh shared files: search (rightcolumn.js), Spanish dictionary, deadlines block.
-(function(){['/i18n-draft.js?v=20261228h','/rightcolumn.js?v=20261228-unify4'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s);});})();
+(function(){['/i18n-draft.js?v=20261228h','/rightcolumn.js?v=20261228-unify5'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s);});})();
 
-(function(){['/i18n-draft.js?v=20261228i','/rightcolumn.js?v=20261228-unify4'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s);});})();
+(function(){['/i18n-draft.js?v=20261228i','/rightcolumn.js?v=20261228-unify5'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s);});})();
 
-(function(){['/i18n-draft.js?v=20261228j','/rightcolumn.js?v=20261228-unify4','/neighborhoods.js?v=20261228j'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s);});})();
+(function(){['/i18n-draft.js?v=20261228j','/rightcolumn.js?v=20261228-unify5','/neighborhoods.js?v=20261228j'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s);});})();
 
-(function(){['/i18n-draft.js?v=20261228k','/rightcolumn.js?v=20261228-unify4','/neighborhoods.js?v=20261228k'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s);});})();
+(function(){['/i18n-draft.js?v=20261228k','/rightcolumn.js?v=20261228-unify5','/neighborhoods.js?v=20261228k'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s);});})();
 
-(function(){['/i18n-draft.js?v=20261228l','/rightcolumn.js?v=20261228-unify4','/neighborhoods.js?v=20261228l'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s);});})();
+(function(){['/i18n-draft.js?v=20261228l','/rightcolumn.js?v=20261228-unify5','/neighborhoods.js?v=20261228l'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s);});})();
 
-(function(){['/i18n-draft.js?v=20261228m','/rightcolumn.js?v=20261228-unify4','/neighborhoods.js?v=20261228m'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s);});})();
+(function(){['/i18n-draft.js?v=20261228m','/rightcolumn.js?v=20261228-unify5','/neighborhoods.js?v=20261228m'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s);});})();
