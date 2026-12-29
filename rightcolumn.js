@@ -80,7 +80,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 '.bcn-neighborhoods{margin-left:0!important}.bcn-neighborhoods summary{font-family:"PT Serif",Georgia,serif;font-weight:700;font-size:14px!important;color:inherit;padding:6px 2px!important;min-height:40px!important}',
-'@media(max-width:760px){header{gap:4px 12px}header nav{justify-content:flex-start;margin-left:0;gap:0 5px;flex-wrap:nowrap;max-width:100%}header nav ul,header nav li{flex-wrap:nowrap;gap:0 5px}header nav a,header nav summary{font-size:clamp(8.5px,2.55vw,13px);min-height:34px;padding:4px 0}header nav .bcn-neighborhoods summary{padding:4px 0!important;min-height:34px!important}header #bcn-lang-toggle{font-size:clamp(8px,2.2vw,11px)!important;padding:2px 6px!important;margin-left:0!important;min-height:24px!important;flex:none}}'
+'@media(max-width:760px){header{gap:4px 12px}header nav{justify-content:flex-start;margin-left:0;gap:0 5px;flex-wrap:nowrap;max-width:100%}header nav ul,header nav li{flex-wrap:nowrap;gap:0 5px}header nav a,header nav summary{font-size:clamp(8px,2.45vw,12px)!important;min-height:34px;padding:4px 0}header nav .bcn-neighborhoods summary{padding:4px 0!important;min-height:34px!important}header #bcn-lang-toggle{font-size:clamp(8px,2.45vw,12px)!important;padding:2px 6px!important;margin-left:0!important;min-height:24px!important;flex:none}}'
 ].join('');document.head.appendChild(st);})();
 
 /* Bronx map picture, clean URLs, external links (2026-12-28). Search, Deadlines, A/A+/contrast and per-listing share removed; archived under archive/, not loaded. EN/ES stays; Bronx Community Network name never translates. */
