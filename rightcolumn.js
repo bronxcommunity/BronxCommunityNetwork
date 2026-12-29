@@ -166,12 +166,12 @@ var css=[
 '.card,.guide-card,.resource-card,.listing-card,.issue-card{box-sizing:border-box!important;background:#fff!important;border:1px solid #d9dee6!important;border-radius:8px!important;box-shadow:none!important;padding:20px!important;margin:0 0 16px!important}',
 '.quick-grid a,.quick a{box-sizing:border-box!important;background:#fff!important;border:1px solid #d9dee6!important;border-radius:8px!important;box-shadow:none!important;padding:16px!important;color:#1d2733!important;text-decoration:none!important}',
 /* Right column: same width, stack, card treatment everywhere */
-'.right_column,.right-column,main.layout>aside{display:flex!important;flex-direction:column!important;gap:20px!important;width:340px!important;max-width:340px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border:0!important}',
-'.right_column>*,.right-column>*,main.layout>aside>*{box-sizing:border-box!important;background:#fff!important;border:1px solid #d9dee6!important;border-radius:8px!important;box-shadow:none!important;padding:20px!important;margin:0!important;width:auto!important}',
-'.right_column h2,.right-column h2,main.layout>aside h2{font-size:26px!important;margin:0 0 12px!important}',
-'.right_column .helpnow,.right-column .helpnow,main.layout>aside .helpnow,.helpnow{background:#1d2733!important;color:#fff!important;border-color:#1d2733!important}',
+'.right_column,.right-column,.layout>aside{display:flex!important;flex-direction:column!important;gap:20px!important;width:340px!important;max-width:340px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border:0!important}',
+'.right_column>*,.right-column>*,.layout>aside>*{box-sizing:border-box!important;background:#fff!important;border:1px solid #d9dee6!important;border-radius:8px!important;box-shadow:none!important;padding:20px!important;margin:0!important;width:auto!important}',
+'.right_column h2,.right-column h2,.layout>aside h2{font-size:26px!important;margin:0 0 12px!important}',
+'.right_column .helpnow,.right-column .helpnow,.layout>aside .helpnow,.helpnow{background:#1d2733!important;color:#fff!important;border-color:#1d2733!important}',
 '.helpnow h2,.helpnow h3,.helpnow p{color:#fff!important}',
-'.right_column img,.right-column img,main.layout>aside img{max-width:100%!important;height:auto!important;border-radius:4px!important}',
+'.right_column img,.right-column img,.layout>aside img{max-width:100%!important;height:auto!important;border-radius:4px!important}',
 /* Buttons + form controls */
 '.gold-btn,.btn,main button[type=submit],main input[type=submit]{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:44px!important;padding:12px 18px!important;background:#e30613!important;color:#fff!important;border:0!important;border-radius:4px!important;box-shadow:none!important;font-family:Arial,Helvetica,sans-serif!important;font-size:14px!important;font-weight:700!important;letter-spacing:.06em!important;text-transform:uppercase!important;text-decoration:none!important;cursor:pointer!important}',
 'main button[class*=chip],main button[class*=filter],main button[class*=pill]{min-height:40px!important;padding:8px 14px!important;background:#fff!important;color:#1d2733!important;border:1px solid #b9c2cf!important;border-radius:999px!important;font-family:Arial,Helvetica,sans-serif!important;font-size:15px!important;font-weight:700!important;cursor:pointer!important}',
@@ -181,7 +181,7 @@ var css=[
 'footer a{color:#fff!important}',
 'footer h2,footer h3{font-family:"PT Serif",Georgia,serif!important;color:#fff!important}',
 /* Phone */
-'@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)!important;gap:32px!important;padding:24px 20px 40px!important}.right_column,.right-column,main.layout>aside{width:auto!important;max-width:none!important}main h1{font-size:38px!important}main h2{font-size:26px!important}}',
+'@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)!important;gap:32px!important;padding:24px 20px 40px!important}.right_column,.right-column,.layout>aside{width:auto!important;max-width:none!important}main h1{font-size:38px!important}main h2{font-size:26px!important}}',
 '@media(max-width:760px){header{padding:12px 20px!important;gap:4px 16px!important}header nav{justify-content:flex-start!important;margin-left:0!important;gap:2px 14px!important}header nav ul,header nav li{gap:2px 14px!important}header nav a,header nav summary,header nav button,header #bcn-lang-toggle{font-size:15px!important;min-height:38px!important;padding:5px 2px!important}footer{padding:32px 20px!important}}'
 ].join('');
 var st=document.createElement('style');st.id='bcn-unified';st.textContent=css;document.head.appendChild(st);
@@ -190,7 +190,7 @@ function tidy(){
   document.querySelectorAll('.bcn-neighborhoods').forEach(function(d){d.removeAttribute('style');var s=d.querySelector('summary');if(s){s.removeAttribute('style');var t=s.textContent.trim();if(t&&t.slice(-1)!=='\u25be')s.textContent=t+' \u25be';}});
   var lang=document.getElementById('bcn-lang-toggle');if(lang)lang.removeAttribute('style');
   /* Right column: neighborhood/map pages get the same Weekend + Help + Map stack */
-  var aside=document.querySelector('main.layout>aside');
+  var aside=document.querySelector('.layout>aside');
   if(aside&&!aside.classList.contains('right_column'))aside.classList.add('right_column');
   if(aside&&!/This Weekend|Este fin de semana/.test(aside.textContent)&&!aside.dataset.bcnUnified){
     aside.dataset.bcnUnified='1';
