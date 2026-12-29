@@ -132,3 +132,77 @@ function boot(){run();[400,1200,2500,5000,8000].forEach(function(ms){setTimeout(
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 
+
+/* Unified design system (2026-12-28): one header/nav, layout, right column,
+   footer, cards, buttons, type, spacing and colors on every page type
+   (home, resources, neighborhoods, newsletter, map, about/contact). */
+(function(){
+if(document.getElementById('bcn-unified'))return;
+var css=[
+'body{font-family:Arial,Helvetica,sans-serif!important;font-size:17px!important;line-height:1.55!important;color:#1d2733!important;background:#fff!important}',
+/* Header + nav: every item incl. Neighborhoods and EN/ES identical */
+'header{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 24px!important;box-sizing:border-box!important;width:auto!important;max-width:none!important;margin:0!important;padding:14px 32px!important;background:#fff!important;border-bottom:1px solid #d9dee6!important}',
+'header .logo,header .brand{font-family:"PT Serif",Georgia,serif!important;font-size:20px!important;line-height:1.05!important;font-weight:700!important;color:#1d2733!important;text-decoration:none!important}',
+'header nav{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-end!important;gap:2px 16px!important;margin-left:auto!important;padding:0!important}',
+'header nav ul,header nav li{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:2px 16px!important;margin:0!important;padding:0!important;list-style:none!important}',
+'header nav a,header nav summary,header nav button,header nav #bcn-lang-toggle{display:inline-flex!important;align-items:center!important;box-sizing:border-box!important;min-height:40px!important;margin:0!important;padding:6px 2px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-family:"PT Serif",Georgia,serif!important;font-size:17px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;color:#1d2733!important;text-decoration:none!important;cursor:pointer!important;white-space:nowrap!important}',
+'header nav a:hover,header nav summary:hover,header nav button:hover{color:#1d2733!important;text-decoration:underline!important;text-decoration-color:#e30613!important;text-decoration-thickness:2px!important;text-underline-offset:5px!important}',
+'header nav details{margin:0!important;padding:0!important;position:relative!important}',
+'header nav summary{list-style:none!important}header nav summary::-webkit-details-marker{display:none!important}',
+'header nav details .dropdown-menu,header nav details>div{position:absolute!important;top:calc(100% + 6px)!important;right:0!important;z-index:60!important;min-width:240px!important;background:#fff!important;border:1px solid #d9dee6!important;border-radius:8px!important;box-shadow:0 12px 32px rgba(29,39,51,.16)!important;padding:8px!important}',
+'header nav details .dropdown-menu a,header nav details>div a{display:flex!important;width:100%!important;min-height:40px!important;padding:8px 10px!important;font-family:Arial,Helvetica,sans-serif!important;font-size:15px!important;font-weight:400!important;border-radius:4px!important}',
+'header nav details .dropdown-menu a:hover,header nav details>div a:hover{background:#f2f5f9!important;text-decoration:none!important}',
+/* Layout + type */
+'.wrap,.container{max-width:none!important;width:auto!important}',
+'.layout{display:grid!important;grid-template-columns:minmax(0,1fr) 340px!important;gap:48px!important;align-items:start!important;box-sizing:border-box!important;width:auto!important;max-width:none!important;margin:0!important;padding:28px 32px 48px!important}',
+'main h1{font-family:"PT Serif",Georgia,serif!important;font-size:52px!important;line-height:1.05!important;font-weight:700!important;color:#1d2733!important;margin:0 0 16px!important}',
+'main h2{font-family:"PT Serif",Georgia,serif!important;font-size:30px!important;line-height:1.15!important;font-weight:700!important;color:#1d2733!important;margin:0 0 12px!important}',
+'main h3{font-family:"PT Serif",Georgia,serif!important;font-size:22px!important;line-height:1.2!important;font-weight:700!important;color:#1d2733!important;margin:0 0 8px!important}',
+'main p{margin:0 0 14px!important}',
+'.eyebrow{font-family:Arial,Helvetica,sans-serif!important;font-size:12px!important;font-weight:700!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#e30613!important;margin:0 0 8px!important}',
+'main a{color:#00008b!important}',
+'main section{margin-bottom:32px!important}',
+/* Cards: one border, radius, padding, background */
+'.card,.guide-card,.resource-card,.listing-card,.issue-card{box-sizing:border-box!important;background:#fff!important;border:1px solid #d9dee6!important;border-radius:8px!important;box-shadow:none!important;padding:20px!important;margin:0 0 16px!important}',
+'.quick-grid a,.quick a{box-sizing:border-box!important;background:#fff!important;border:1px solid #d9dee6!important;border-radius:8px!important;box-shadow:none!important;padding:16px!important;color:#1d2733!important;text-decoration:none!important}',
+/* Right column: same width, stack, card treatment everywhere */
+'.right_column,.right-column,main.layout>aside{display:flex!important;flex-direction:column!important;gap:20px!important;width:340px!important;max-width:340px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border:0!important}',
+'.right_column>*,.right-column>*,main.layout>aside>*{box-sizing:border-box!important;background:#fff!important;border:1px solid #d9dee6!important;border-radius:8px!important;box-shadow:none!important;padding:20px!important;margin:0!important;width:auto!important}',
+'.right_column h2,.right-column h2,main.layout>aside h2{font-size:26px!important;margin:0 0 12px!important}',
+'.right_column .helpnow,.right-column .helpnow,main.layout>aside .helpnow,.helpnow{background:#1d2733!important;color:#fff!important;border-color:#1d2733!important}',
+'.helpnow h2,.helpnow h3,.helpnow p{color:#fff!important}',
+'.right_column img,.right-column img,main.layout>aside img{max-width:100%!important;height:auto!important;border-radius:4px!important}',
+/* Buttons + form controls */
+'.gold-btn,.btn,main button[type=submit],main input[type=submit]{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:44px!important;padding:12px 18px!important;background:#e30613!important;color:#fff!important;border:0!important;border-radius:4px!important;box-shadow:none!important;font-family:Arial,Helvetica,sans-serif!important;font-size:14px!important;font-weight:700!important;letter-spacing:.06em!important;text-transform:uppercase!important;text-decoration:none!important;cursor:pointer!important}',
+'main button[class*=chip],main button[class*=filter],main button[class*=pill]{min-height:40px!important;padding:8px 14px!important;background:#fff!important;color:#1d2733!important;border:1px solid #b9c2cf!important;border-radius:999px!important;font-family:Arial,Helvetica,sans-serif!important;font-size:15px!important;font-weight:700!important;cursor:pointer!important}',
+'main input:not([type=checkbox]):not([type=radio]),main select,main textarea{box-sizing:border-box!important;min-height:44px!important;padding:10px 12px!important;background:#fff!important;color:#1d2733!important;border:1px solid #b9c2cf!important;border-radius:4px!important;font-family:Arial,Helvetica,sans-serif!important;font-size:17px!important}',
+/* Footer */
+'footer{box-sizing:border-box!important;width:auto!important;max-width:none!important;margin:0!important;padding:36px 32px!important;background:#00008b!important;color:#fff!important;font-family:Arial,Helvetica,sans-serif!important;font-size:15px!important;line-height:1.55!important}',
+'footer a{color:#fff!important}',
+'footer h2,footer h3{font-family:"PT Serif",Georgia,serif!important;color:#fff!important}',
+/* Phone */
+'@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)!important;gap:32px!important;padding:24px 20px 40px!important}.right_column,.right-column,main.layout>aside{width:auto!important;max-width:none!important}main h1{font-size:38px!important}main h2{font-size:26px!important}}',
+'@media(max-width:760px){header{padding:12px 20px!important;gap:4px 16px!important}header nav{justify-content:flex-start!important;margin-left:0!important;gap:2px 14px!important}header nav ul,header nav li{gap:2px 14px!important}header nav a,header nav summary,header nav button,header nav #bcn-lang-toggle{font-size:15px!important;min-height:38px!important;padding:5px 2px!important}footer{padding:32px 20px!important}}'
+].join('');
+var st=document.createElement('style');st.id='bcn-unified';st.textContent=css;document.head.appendChild(st);
+function tidy(){
+  /* Neighborhoods summary: drop one-off inline styles, match Resources arrow */
+  document.querySelectorAll('.bcn-neighborhoods').forEach(function(d){d.removeAttribute('style');var s=d.querySelector('summary');if(s){s.removeAttribute('style');var t=s.textContent.trim();if(t&&t.slice(-1)!=='\u25be')s.textContent=t+' \u25be';}});
+  var lang=document.getElementById('bcn-lang-toggle');if(lang)lang.removeAttribute('style');
+  /* Right column: neighborhood/map pages get the same Weekend + Help + Map stack */
+  var aside=document.querySelector('main.layout>aside');
+  if(aside&&!aside.classList.contains('right_column'))aside.classList.add('right_column');
+  if(aside&&!/This Weekend|Este fin de semana/.test(aside.textContent)&&!aside.dataset.bcnUnified){
+    aside.dataset.bcnUnified='1';
+    fetch('/index.html').then(function(r){return r.text();}).then(function(html){
+      var doc=new DOMParser().parseFromString(html,'text/html');
+      var src=doc.querySelector('.right_column,.right-column');
+      if(!src)return;
+      var keep=[].slice.call(src.children).filter(function(el){return /This Weekend|Looking for help|Bronx Resource Map/.test(el.textContent);});
+      if(keep.length){aside.innerHTML='';keep.forEach(function(el){aside.appendChild(document.importNode(el,true));});}
+    }).catch(function(){});
+  }
+}
+tidy();document.addEventListener('DOMContentLoaded',tidy);
+[600,1600,3200,5200].forEach(function(ms){setTimeout(tidy,ms);});
+})();
