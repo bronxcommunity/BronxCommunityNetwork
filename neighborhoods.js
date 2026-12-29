@@ -39,7 +39,7 @@ function init(){
  var d=DATA[slug];if(!d)return;root.dataset.done='1';
  var es=false;try{es=localStorage.getItem('bcn-lang')==='es';}catch(e){}
  var cats=[];d.items.forEach(function(i){if(cats.indexOf(i[0])<0)cats.push(i[0]);});
- var html='<p>'+(es?'Recursos verificados ubicados físicamente en este vecindario: ':'Verified resources physically located in this neighborhood: ')+'<strong>'+d.items.length+'</strong></p>';
+ var h1=document.querySelector('main h1');var upd=document.querySelector('.updated');var updText=upd?upd.textContent:'';if(upd)upd.remove();if(h1&&!document.querySelector('.bcn-nb-top')){h1.insertAdjacentHTML('afterend','<hr class="thick-rule bcn-nb-top"><p class="eyebrow">By Neighborhoods</p>');}var html='<p><strong>'+(es?'Recursos verificados ubicados físicamente en este vecindario: ':'Verified resources physically located in this neighborhood: ')+d.items.length+'</strong></p><p><strong>'+updText+'</strong></p><img class="page-photo" src="/images/map-preview.jpg" alt="Map of the Bronx"><hr class="thick-rule">';
  html+='<label style="display:block;margin:12px 0 6px;font-weight:700" for="bcn-jump">'+(es?'Ir a una sección':'Jump to a section')+'</label><select id="bcn-jump" style="width:100%;max-width:100%;box-sizing:border-box;padding:12px;min-height:44px;font-size:1rem"><option value="">'+(es?'Elige una sección…':'Choose a section…')+'</option>'+cats.map(function(c){return '<option value="sec-'+c+'">'+CATS[c][es?1:0]+'</option>';}).join('')+'</select>';
  cats.forEach(function(c){html+='<section id="sec-'+c+'" style="margin-top:24px"><h2>'+CATS[c][es?1:0]+'</h2>';
   d.items.filter(function(i){return i[0]===c;}).forEach(function(i){
