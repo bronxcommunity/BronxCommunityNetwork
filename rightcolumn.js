@@ -6,7 +6,7 @@
 // and removes the repetitive newsletter block outside newsletter.html.
 (function(){
 if(window.__bcnSharedLoaded)return;window.__bcnSharedLoaded=true;
-function ext(){document.querySelectorAll('a[href],form[action]').forEach(function(el){try{var x=new URL(el.href||el.action,location.href);if(/^https?:$/.test(x.protocol)&&x.hostname!==location.hostname){el.target='_blank';if(el.tagName==='A')el.rel='noopener noreferrer';}}catch(e){}});}
+function ext(){document.querySelectorAll('a[href*="thisweekend"]').forEach(function(a){a.removeAttribute('download');a.removeAttribute('target');a.setAttribute('href','/resources/thisweekend');});document.querySelectorAll('a[href],form[action]').forEach(function(el){try{var x=new URL(el.href||el.action,location.href);if(/^https?:$/.test(x.protocol)&&x.hostname!==location.hostname){el.target='_blank';if(el.tagName==='A')el.rel='noopener noreferrer';}}catch(e){}});}
 function polish(){
  document.querySelectorAll('header nav a,footer nav a').forEach(function(a){if(/^(Newsletter|Boletín)$/.test(a.textContent.trim())){a.href='/newsletter.html';a.removeAttribute('target');a.removeAttribute('rel');}});
  if(!/newsletter\.html$/.test(location.pathname)){document.querySelectorAll('.newsletter-cta,.newsletter-block,.newsletter-signup').forEach(function(e){e.remove();});document.querySelectorAll('h2,h3').forEach(function(h){if(/Get Bronx resources by email|Recibe recursos del Bronx/.test(h.textContent)){var b=h.closest('section,article,aside,div');if(b&&!b.classList.contains('layout')&&!b.classList.contains('right-column'))b.remove();}});}
@@ -55,15 +55,14 @@ function init(){
  document.querySelectorAll('.bcn-list-org').forEach(function(a){var p=a.closest('p,section');(p&&p.children.length<=3?p:a).remove();});
  var es=false;try{es=localStorage.getItem('bcn-lang')==='es';}catch(e){}
  var nav=document.querySelector('header nav');
- if(nav&&!nav.querySelector('.bcn-neighborhoods')){
+ if(nav)nav.querySelectorAll('.bcn-neighborhoods').forEach(function(d){d.remove();});if(nav&&!nav.querySelector('.bcn-by-neighborhoods')){
   var res=null;nav.querySelectorAll('a,button,summary').forEach(function(a){if(!res&&/^(Resources|Recursos)/.test(a.textContent.trim()))res=a;});
-  var det=document.createElement('details');det.className='bcn-neighborhoods';det.style.cssText='display:inline-block;position:relative;margin-left:8px';
-  var sum=document.createElement('summary');sum.textContent=es?'Vecindarios':'Neighborhoods';sum.style.cssText='cursor:pointer;font-weight:700;padding:8px 4px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center';det.appendChild(sum);
-  var menu=document.createElement('div');menu.style.cssText='position:absolute;left:0;top:100%;background:#fff;border:2px solid #0645ad;padding:8px;z-index:50;min-width:240px;max-width:90vw;box-sizing:border-box';
-  LINKS.forEach(function(l){var a=document.createElement('a');a.href=l[1];a.textContent=l[0];a.style.cssText='display:flex;align-items:center;min-height:44px;padding:8px;box-sizing:border-box';menu.appendChild(a);});
+  var det=document.createElement('details');det.className='';
+  var sum=document.createElement('summary');sum.textContent=es?'Por vecindarios ▸':'By Neighborhoods ▸';sum.style.cssText='cursor:pointer;font-weight:700;padding:8px 4px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center';det.appendChild(sum);
+  var menu=document.createElement('ul');menu.style.cssText='list-style:none;margin:0;padding:0 0 0 16px';
+  LINKS.forEach(function(l){var li=document.createElement('li');var a=document.createElement('a');a.href=l[1];a.textContent=l[0];li.appendChild(a);menu.appendChild(li);});
   det.appendChild(menu);
-  var anchor=res?(res.closest('li')||res):null;
-  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(det,anchor.nextSibling);else nav.appendChild(det);
+  var menuUl=res&&res.parentNode?res.parentNode.querySelector('.dropdown-menu'):null;var wrapLi=document.createElement('li');wrapLi.className='bcn-by-neighborhoods';wrapLi.appendChild(det);if(menuUl)menuUl.appendChild(wrapLi);
  }
  }
 function boot(){init();setTimeout(init,1000);setTimeout(init,2600);setTimeout(init,4500);}
@@ -95,7 +94,7 @@ document.querySelectorAll('#bcn-site-search,#bcn-deadlines,.bcn-a11y,.bcn-listin
 document.querySelectorAll('a[href^="http"]').forEach(function(a){try{var u=new URL(a.href);if(u.hostname!==location.hostname){a.target='_blank';a.rel='noopener noreferrer';a.style.pointerEvents='auto';a.style.cursor='pointer';a.style.position='relative';a.style.zIndex='2';}}catch(e){}});
 document.documentElement.classList.remove('bcn-contrast');document.documentElement.style.fontSize='';
 try{localStorage.removeItem('bcn-contrast');localStorage.removeItem('bcn-font');}catch(e){}
-document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(!h||h.indexOf('http')===0)return;if(h==='index.html'||h==='/neighborhoods/index.html'||h==='neighborhoods/index.html'||h==='index'||h==='/index')a.setAttribute('href','/');else if(h.slice(-5)==='.html')a.setAttribute('href',h.slice(-11)==='/index.html'?'/':h.slice(0,-5));else if(h.indexOf('/')<0&&h.indexOf('.')<0&&h.charAt(0)!=='#'&&h.indexOf('mailto:')!==0&&h.indexOf('tel:')!==0)a.setAttribute('href','/'+h);});
+document.querySelectorAll('a[href*="thisweekend"]').forEach(function(a){a.removeAttribute('download');a.removeAttribute('target');a.setAttribute('href','/resources/thisweekend');});document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(!h||h.indexOf('http')===0)return;if(h==='index.html'||h==='/neighborhoods/index.html'||h==='neighborhoods/index.html'||h==='index'||h==='/index')a.setAttribute('href','/');else if(h.slice(-5)==='.html')a.setAttribute('href',h.slice(-11)==='/index.html'?'/':h.slice(0,-5));else if(h.indexOf('/')<0&&h.indexOf('.')<0&&h.charAt(0)!=='#'&&h.indexOf('mailto:')!==0&&h.indexOf('tel:')!==0)a.setAttribute('href','/'+h);});
 document.querySelectorAll('main p,main li').forEach(function(el){if(el.dataset.bcnLinked||el.querySelector('a'))return;var t=el.textContent;if(t.indexOf('Website:')<0&&t.indexOf('Sitio web:')<0)return;var rest=t.split(':').slice(1).join(':').trim().split(' ')[0];if(!rest||rest.indexOf('.')<0)return;el.dataset.bcnLinked='1';el.innerHTML=el.innerHTML.replace(rest,'<a href="https://'+rest+'" target="_blank" rel="noopener noreferrer" style="pointer-events:auto;cursor:pointer">'+rest+'</a>');});
 document.querySelectorAll('.right-column img').forEach(function(img){var s=img.getAttribute('src');if(s&&s.indexOf('images/')===0)img.setAttribute('src','/'+s);});
 var cards=[].slice.call(document.querySelectorAll('.right-column aside,.right-column section,aside,section'));
