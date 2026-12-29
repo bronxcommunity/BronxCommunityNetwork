@@ -6,7 +6,7 @@
 // Proper names (organizations, places, events) stay as written.
 const BCN_ES_APPROVED=true;
 const BCN_ES={
-'nav.home':'Inicio','nav.resources':'Recursos','nav.thisweekend':'Este fin de semana','nav.map':'Mapa','nav.about':'Nosotros','nav.newsletter':'Boletín','nav.contact':'Contacto','nav.more':'Más recursos',
+'nav.home':'Inicio','nav.resources':'Recursos','nav.byNeighborhoods':'Por vecindarios ▸','nav.thisweekend':'Este fin de semana','nav.map':'Mapa','nav.about':'Nosotros','nav.newsletter':'Boletín','nav.contact':'Contacto','nav.more':'Más recursos',
 'nav.housing':'Vivienda y refugio','nav.food':'Comida y artículos esenciales','nav.health':'Salud y bienestar','nav.work':'Trabajo y capacitación','nav.education':'Educación y jóvenes','nav.family':'Familia y niños','nav.money':'Dinero y beneficios','nav.older':'Adultos mayores','nav.legal':'Ayuda legal e inmigración','nav.community':'Comunidad',
 'home.kicker':'Conectando al Bronx con recursos, eventos y oportunidades','home.h1':'Bronx Community Network','home.lede':'Nuestra misión es conectar a los residentes del Bronx con los recursos y las oportunidades que necesitan para salir adelante, ya sea vivienda, comida, atención médica, empleo o apoyo comunitario.','home.cta':'Encuentra recursos cerca de ti',
 'finder.h2':'Necesito ayuda con…','finder.label':'Elige lo que necesitas','finder.choose':'Elige una opción…','finder.go':'Encuentra ayuda cerca de mí','finder.housing':'Un lugar para dormir','finder.food':'Comida','finder.rent':'Ayuda con la renta','finder.health':'Un médico','finder.work':'Un empleo','finder.education':'Clases o GED','finder.legal':'Ayuda legal','finder.money':'Dinero y beneficios','finder.family':'Niños y familia','finder.idnyc':'Una tarjeta de identificación',
