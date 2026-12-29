@@ -211,15 +211,15 @@ tidy();document.addEventListener('DOMContentLoaded',tidy);
    build the same Weekend + Help + Map stack every other page gets. */
 (function(){
 function build(){
-  if(window.__bcnAsideBuilt)return;
+  if(window.__bcnAsideBuilt&&Date.now()-window.__bcnAsideBuilt<2500)return;
   var aside=document.querySelector('.layout>aside');
   if(!aside||document.getElementById('weekend'))return;
-  window.__bcnAsideBuilt=1;
+  window.__bcnAsideBuilt=Date.now();
   aside.classList.add('right_column');
   delete aside.dataset.bcnUnified;
   aside.innerHTML='<div id="weekend"></div>';
-  var s=document.createElement('script');s.src='/weekend.js?v=20261228-unify4';document.body.appendChild(s);
+  var s=document.createElement('script');s.src='/weekend.js?v=20261228-unify5';document.body.appendChild(s);
 }
 build();document.addEventListener('DOMContentLoaded',build);
-[800,2000,4000].forEach(function(ms){setTimeout(build,ms);});
+[800,2000,4000,6500,9000].forEach(function(ms){setTimeout(build,ms);});
 })();
