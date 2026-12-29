@@ -58,9 +58,9 @@ function init(){
  if(nav)nav.querySelectorAll('.bcn-neighborhoods').forEach(function(d){d.remove();});if(nav&&!nav.querySelector('.bcn-by-neighborhoods')){
   var res=null;nav.querySelectorAll('a,button,summary').forEach(function(a){if(!res&&/^(Resources|Recursos)/.test(a.textContent.trim()))res=a;});
   var det=document.createElement('details');det.className='';
-  var sum=document.createElement('summary');sum.textContent=es?'Por vecindarios ▸':'By Neighborhoods ▸';sum.style.cssText='cursor:pointer;font-weight:700;padding:8px 4px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center';det.appendChild(sum);
-  var menu=document.createElement('ul');menu.style.cssText='list-style:none;margin:0;padding:0 0 0 16px';
-  LINKS.forEach(function(l){var li=document.createElement('li');var a=document.createElement('a');a.href=l[1];a.textContent=l[0];li.appendChild(a);menu.appendChild(li);});
+  var sum=document.createElement('summary');sum.textContent=es?'Por vecindarios':'By Neighborhoods';sum.style.cssText='cursor:pointer;font-weight:700;padding:8px 0;text-align:left;width:100%;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center';det.appendChild(sum);
+  var menu=document.createElement('ul');menu.style.cssText='list-style:none;margin:0;padding:0;width:100%;box-sizing:border-box;text-align:left';
+  LINKS.slice().sort(function(a,b){return a[0].localeCompare(b[0]);}).forEach(function(l){var li=document.createElement('li');var a=document.createElement('a');a.href=l[1];a.textContent=l[0];li.appendChild(a);menu.appendChild(li);});
   det.appendChild(menu);
   var menuUl=res&&res.parentNode?res.parentNode.querySelector('.dropdown-menu'):null;var wrapLi=document.createElement('li');wrapLi.className='bcn-by-neighborhoods';wrapLi.appendChild(det);if(menuUl)menuUl.appendChild(wrapLi);
  }
