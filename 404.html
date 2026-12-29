@@ -3,21 +3,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Page moved | Bronx Community Network</title>
 <meta name="description" content="This Bronx Community Network page has moved. Find housing, food, health, jobs, legal help and more Bronx resources.">
+<link rel="canonical" href="https://bronxcommunity.net/">
 <link rel="stylesheet" href="/styles.css">
 <script>
-var map={'/contact':'/about.html','/housing':'/resources/housing.html','/food':'/resources/food.html','/education':'/resources/education.html','/legal-immigration':'/resources/legal.html','/getting-around':'/resources/getting-around.html','/community':'/resources/community.html','/health':'/resources/health.html','/work':'/resources/work.html','/family-youth':'/resources/family.html','/seniors-accessibility':'/resources/older-adults.html','/money-benefits':'/resources/money.html'};
-var p=location.pathname.replace(/\/+$/,'').toLowerCase();
-if(map[p])location.replace(map[p]);
-</script><!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KGRPGGW21N"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-KGRPGGW21N');
-    </script>
+(function(){
+var map={'/contact':'/about','/housing':'/resources/housing','/food':'/resources/food','/health':'/resources/health','/work':'/resources/work','/jobs':'/resources/work','/education':'/resources/education','/family':'/resources/family','/legal':'/resources/legal','/legal-immigration':'/resources/legal','/money':'/resources/money','/benefits':'/resources/money','/older-adults':'/resources/older-adults','/idnyc':'/resources/idnyc','/community':'/resources/community','/getting-around':'/resources/getting-around','/resources':'/resources/resources','/neighborhoods':'/','/neighborhoods/index':'/','/index':'/','/home':'/'};
+var p=location.pathname.replace(/\/+$/,'').toLowerCase()||'/';
+var target=null;
+if(map[p])target=map[p];
+else if(p.slice(-5)==='.html'){target=p.slice(0,-5);if(target.slice(-6)==='/index')target=target.slice(0,-6)||'/';}
+else if(p.slice(-6)==='/index')target=p.slice(0,-6)||'/';
+if(target&&target!==p)location.replace(target+location.search+location.hash);
+})();
+</script>
 </head>
 <body><main class="page-wrap"><h1>This page has moved</h1>
-<p>Find Bronx help on our <a href="/index">home page</a> or call NYC <a href="tel:311">311</a>.</p>
-<ul><li><a href="/resources/housing">Housing</a></li><li><a href="/resources/food">Food &amp; Essentials</a></li><li><a href="/resources/legal">Legal Help &amp; Immigration</a></li><li><a href="/resources/older-adults">Older Adults &amp; Accessibility</a></li><li><a href="/resources/getting-around">Getting Around</a></li><li><a href="/resources/community">Community</a></li></ul>
+<p>Find Bronx help on our <a href="/">home page</a> or call NYC <a href="tel:311">311</a>.</p>
+<ul><li><a href="/resources/housing">Housing</a></li><li><a href="/resources/food">Food &amp; Essentials</a></li><li><a href="/resources/legal">Legal Help &amp; Immigration</a></li><li><a href="/resources/older-adults">Older Adults</a></li><li><a href="/map">Bronx Resource Map</a></li></ul>
+<p>Bronx Community Network</p>
 </main></body></html>
