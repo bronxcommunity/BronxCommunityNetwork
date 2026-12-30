@@ -217,9 +217,9 @@ function trim(block){
  var byWant={};
  block.querySelectorAll('article').forEach(function(a){var link=a.querySelector('a[href]');var w=link?pth(link):'';if(WANT.indexOf(w)>-1&&!byWant[w])byWant[w]=a;else a.remove();});
  WANT.forEach(function(w){if(byWant[w])grid.appendChild(byWant[w]);});
- var eye=block.querySelector('.eyebrow');if(eye)eye.textContent=es()?'Más recursos':'More Resources';
+ var eye=block.querySelector('.bcn-right-eyebrow');if(eye)eye.textContent=es()?'Más recursos':'More Resources';
  var head=block.querySelector('h2');if(head)head.textContent=es()?'Empieza aquí':'Start here';
- block.setAttribute('data-bcn-all','1');
+ block.removeAttribute('data-bcn-all');
  return WANT.filter(function(w){return !byWant[w];});
 }
 function run(){
@@ -229,9 +229,9 @@ function run(){
  if(block){var missing=trim(block);missing.forEach(function(w){var src=findCard(w)||tpl[w];if(src){var c=src.cloneNode(true);c.removeAttribute('id');var grid=block.querySelector('.cards')||block;grid.appendChild(c);trim(block);}else fetchTpl();});cleanMain();return;}
  var cards=WANT.map(function(w){return findCard(w)||tpl[w]||null;});
  if(cards.indexOf(null)>-1){fetchTpl();return;}
- if(!document.getElementById('bcn-right-more-style')){var st=document.createElement('style');st.id='bcn-right-more-style';st.textContent='.bcn-right-more{margin:18px 0}.bcn-right-more .cards{display:grid;grid-template-columns:1fr!important;gap:14px}.bcn-right-more article{margin:0}.bcn-right-more article img{width:100%;height:110px;object-fit:cover}';document.head.appendChild(st);}
+ if(!document.getElementById('bcn-right-more-style')){var st=document.createElement('style');st.id='bcn-right-more-style';st.textContent='.bcn-right-more{margin:18px 0}.bcn-right-eyebrow{color:#d92323;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}.bcn-right-more .cards{display:grid;grid-template-columns:1fr!important;gap:14px}.bcn-right-more article{margin:0}.bcn-right-more article img{width:100%;height:110px;object-fit:cover}';document.head.appendChild(st);}
  block=document.createElement('div');block.className='bcn-right-more';
- var eye=document.createElement('p');eye.className='eyebrow';eye.textContent=es()?'Más recursos':'More Resources';
+ var eye=document.createElement('p');eye.className='bcn-right-eyebrow';eye.textContent=es()?'Más recursos':'More Resources';
  var head=document.createElement('h2');head.textContent=es()?'Empieza aquí':'Start here';
  var grid=document.createElement('section');grid.className='cards';
  cards.forEach(function(src,i){var c=src.cloneNode(true);c.removeAttribute('id');var a=c.querySelector('a[href]');if(a)a.setAttribute('href',WANT[i]);grid.appendChild(c);});
