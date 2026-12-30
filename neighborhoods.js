@@ -44,9 +44,9 @@ function init(){
  cats.forEach(function(c){html+='<section id="sec-'+c+'" style="margin-top:24px"><h2>'+CATS[c][es?1:0]+'</h2>';
   d.items.filter(function(i){return i[0]===c;}).forEach(function(i){
    var tel=i[4]?'<p><a href="tel:'+i[4].replace(/[^0-9+]/g,'')+'">'+(es?'Llamar: ':'Call: ')+i[4]+'</a></p>':'';
-   html+='<article class="card resource-card" style="display:block;max-width:100%;box-sizing:border-box;overflow-wrap:break-word"><h3>'+i[1]+'</h3><p>'+i[2]+'</p><p>'+i[3]+'</p>'+tel+'<p><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(i[1]+' '+i[3])+'" target="_blank" rel="noopener noreferrer">'+(es?'Cómo llegar':'Get directions')+' \u2197</a> · <a href="'+CATS[c][2]+'">'+(es?'Ver todos: ':'See all: ')+CATS[c][es?1:0]+' \u2192</a></p></article>';});
+   html+='<article class="card"><img class="foto" src="/images/map-preview.jpg" alt="'+CATS[c][es?1:0]+'" loading="lazy" data-cat-img="'+CATS[c][2]+'"><div><p class="eyebrow">'+CATS[c][es?1:0]+'</p><h3><a href="'+CATS[c][2]+'">'+i[1]+'</a></h3><p>'+i[2]+' '+i[3]+'</p>'+tel+'<a class="cta" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(i[1]+' '+i[3])+'" target="_blank" rel="noopener">'+(es?'Cómo llegar →':'Get directions →')+'</a></div></article>';});
   html+='</section>';});
- root.innerHTML=html;
+ root.innerHTML=html;root.querySelectorAll('img.foto[data-cat-img]').forEach(function(im){fetch(im.getAttribute('data-cat-img')).then(function(r){return r.text();}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html');var src=d.querySelector('main img');if(src&&src.getAttribute('src')){im.src=src.getAttribute('src');im.alt=src.getAttribute('alt')||im.alt;}}).catch(function(){});});
  var sel=document.getElementById('bcn-jump');sel.addEventListener('change',function(){var t=document.getElementById(sel.value);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
 }
 function boot(){init();setTimeout(init,700);}
