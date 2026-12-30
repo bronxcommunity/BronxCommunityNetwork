@@ -178,3 +178,68 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){var/**/n=0;function/**/clean(){document.querySelectorAll('[data-bcn-all="1"]').forEach(function(b){b.querySelectorAll('article.card:not([data-bcn-cat])').forEach(function(a){a.remove();});});if(++n<30)setTimeout(clean,500);}clean();})();
 (function(){var/**/n=0;function/**/wrap(){document.querySelectorAll('article.card[data-bcn-cat]').forEach(function(a){if(a.querySelector(':scope > div'))return;var/**/d=document.createElement('div');Array.prototype.slice.call(a.childNodes).forEach(function(ch){if(!(ch.tagName==='IMG'))d.appendChild(ch);});a.appendChild(d);});if(++n<30)setTimeout(wrap,500);}wrap();})();
 (function(){var/**/st=document.createElement('style');st.textContent='';document.head.appendChild(st);})();
+
+// More Resources: right column on all pages = only IDNYC, Legal, Jobs, More Resources (4 homepage-template cards).
+// The More Resources page itself (/resources/resources) keeps its full list of all 12 in the main column.
+(function(){
+if(window.__bcnRightMore)return;window.__bcnRightMore=1;
+var WANT=['/resources/idnyc','/resources/legal','/resources/work','/resources/resources'];
+var isHome=/^\/(index\.html)?$/.test(location.pathname);
+if(isHome)return; /* homepage is the template: its original 4 cards stay as-is */
+var isRes=/\/resources\/resources(\.html)?\/?$/.test(location.pathname);
+var tpl={},fetching=false;
+function pth(a){try{return new URL(a.getAttribute('href')||'',location.origin).pathname.replace(/\.html$/,'');}catch(e){return '';}}
+function findCard(w,root){var as=(root||document).querySelectorAll('article a[href]');for(var i=0;i<as.length;i++){if(pth(as[i])===w){var c=as[i].closest('article');if(c&&!c.closest('.bcn-right-more'))return c;}}return null;}
+function fetchTpl(){if(fetching)return;fetching=true;['/index.html','/resources/resources'].forEach(function(u){fetch(u).then(function(r){return r.text();}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html');WANT.forEach(function(w){if(!tpl[w]){var c=findCard(w,d);if(c)tpl[w]=c;}});run();}).catch(function(){});});}
+function es(){return /^es/i.test(document.documentElement.lang||'');}
+function cleanMain(){
+ document.querySelectorAll('h1,h2,h3').forEach(function(h){
+  var t=h.textContent.trim();
+  var isAll=/^(all resources|todos los recursos)$/i.test(t);
+  var isStart=/^(start here|empieza aquí)$/i.test(t);
+  if(!isAll&&!isStart)return;
+  if(h.closest('.right-column')||h.closest('.bcn-right-more'))return;
+  if(isRes&&isAll)return; /* resources page itself: list all 12 */
+  var wrap=h.closest('.bcn-shared-more');
+  if(wrap){wrap.remove();return;}
+  var sec=h.nextElementSibling;
+  while(sec&&!(sec.matches&&sec.matches('section,div.cards,section.cards')))sec=sec.nextElementSibling;
+  var eye=h.previousElementSibling;
+  if(sec&&sec.querySelector('article')&&!sec.closest('.right-column'))sec.remove();
+  if(eye&&/more resources|más recursos/i.test(eye.textContent))eye.remove();
+  h.remove();
+ });
+ document.querySelectorAll('.bcn-shared-more,[data-bcn-all="1"]').forEach(function(el){if(!el.closest('.right-column')&&!el.classList.contains('bcn-right-more'))el.remove();});
+ if(!isRes)document.querySelectorAll('.more-resources').forEach(function(el){if(!el.closest('.right-column'))el.remove();});
+}
+function trim(block){
+ var grid=block.querySelector('.cards')||block;
+ var byWant={};
+ block.querySelectorAll('article').forEach(function(a){var link=a.querySelector('a[href]');var w=link?pth(link):'';if(WANT.indexOf(w)>-1&&!byWant[w])byWant[w]=a;else a.remove();});
+ WANT.forEach(function(w){if(byWant[w])grid.appendChild(byWant[w]);});
+ var eye=block.querySelector('.eyebrow');if(eye)eye.textContent=es()?'Más recursos':'More Resources';
+ var head=block.querySelector('h2');if(head)head.textContent=es()?'Empieza aquí':'Start here';
+ block.setAttribute('data-bcn-all','1');
+ return WANT.filter(function(w){return !byWant[w];});
+}
+function run(){
+ var rc=document.querySelector('.right-column');
+ if(!rc)return;
+ var block=rc.querySelector('.bcn-right-more');
+ if(block){var missing=trim(block);missing.forEach(function(w){var src=findCard(w)||tpl[w];if(src){var c=src.cloneNode(true);c.removeAttribute('id');var grid=block.querySelector('.cards')||block;grid.appendChild(c);trim(block);}else fetchTpl();});cleanMain();return;}
+ var cards=WANT.map(function(w){return findCard(w)||tpl[w]||null;});
+ if(cards.indexOf(null)>-1){fetchTpl();return;}
+ if(!document.getElementById('bcn-right-more-style')){var st=document.createElement('style');st.id='bcn-right-more-style';st.textContent='.bcn-right-more{margin:18px 0}.bcn-right-more .cards{display:grid;grid-template-columns:1fr!important;gap:14px}.bcn-right-more article{margin:0}.bcn-right-more article img{width:100%;height:110px;object-fit:cover}';document.head.appendChild(st);}
+ block=document.createElement('div');block.className='bcn-right-more';
+ var eye=document.createElement('p');eye.className='eyebrow';eye.textContent=es()?'Más recursos':'More Resources';
+ var head=document.createElement('h2');head.textContent=es()?'Empieza aquí':'Start here';
+ var grid=document.createElement('section');grid.className='cards';
+ cards.forEach(function(src,i){var c=src.cloneNode(true);c.removeAttribute('id');var a=c.querySelector('a[href]');if(a)a.setAttribute('href',WANT[i]);grid.appendChild(c);});
+ block.appendChild(eye);block.appendChild(head);block.appendChild(grid);
+ var help=rc.querySelector('.helpnow');
+ if(help&&help.parentNode===rc)rc.insertBefore(block,help.nextSibling);else rc.appendChild(block);
+ cleanMain();
+}
+var n=0;function tick(){run();if(++n<80)setTimeout(tick,500);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
+})();
