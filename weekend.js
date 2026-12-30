@@ -1,4 +1,4 @@
-document.getElementById("weekend").innerHTML = `
+var __bcnW=document.getElementById("weekend");if(!__bcnW){__bcnW=document.createElement("aside");__bcnW.id="weekend";__bcnW.className="weekend";var __rc0=document.querySelector(".right-column");if(__rc0)__rc0.prepend(__bcnW);}[400,1500,3000].forEach(function(ms){setTimeout(function(){var rc=document.querySelector(".right-column");if(!rc)return;var all=document.querySelectorAll("#weekend");all.forEach(function(el,i){if(i>0)el.remove();});if(!rc.querySelector("#weekend")){var w=document.getElementById("weekend")||__bcnW;rc.prepend(w);}var w2=rc.querySelector("#weekend");if(w2&&rc.firstElementChild!==w2)rc.prepend(w2);},ms);});__bcnW.innerHTML = `
   <aside class="weekend">
     <p class="eyebrow" data-i18n="nav.thisweekend">This Weekend</p>
     <h2 data-i18n="home.weekend">Free things to do in the Bronx</h2>
@@ -15,7 +15,7 @@ document.getElementById("weekend").innerHTML = `
 function ext(root){document.querySelectorAll('a[href*="thisweekend"]').forEach(function(a){a.removeAttribute('download');a.removeAttribute('target');a.setAttribute('href','/resources/thisweekend');});(root.querySelectorAll?root:document).querySelectorAll('a[href],form[action]').forEach(function(el){var u=el.href||el.action;try{var x=new URL(u,location.href);if(/^https?:$/.test(x.protocol)&&x.hostname!==location.hostname){el.target='_blank';if(el.tagName==='A')el.rel='noopener noreferrer';}}catch(e){}});}
 function run(){
  document.querySelectorAll('header nav a,footer nav a').forEach(function(a){if(/^(Newsletter|Boletín)$/.test(a.textContent.trim())){a.href='/newsletter.html';a.removeAttribute('target');a.removeAttribute('rel');}});
- if(!/newsletter\.html$/.test(location.pathname)){document.querySelectorAll('.newsletter-cta,.newsletter-block,.newsletter-signup').forEach(function(e){e.remove();});document.querySelectorAll('h2,h3').forEach(function(h){if(/Get Bronx resources by email|Recibe recursos del Bronx/.test(h.textContent)){var b=h.closest('section,article,aside,div');if(b&&!b.classList.contains('layout')&&!b.classList.contains('right-column'))b.remove();}});}
+ if(!/newsletter(?:\.html)?\/?$/.test(location.pathname)){document.querySelectorAll('.newsletter-cta,.newsletter-block,.newsletter-signup').forEach(function(e){e.remove();});document.querySelectorAll('h2,h3').forEach(function(h){if(/Get Bronx resources by email|Recibe recursos del Bronx/.test(h.textContent)){var b=h.closest('section,article,aside,div');if(b&&!b.classList.contains('layout')&&!b.classList.contains('right-column'))b.remove();}});}
  var w=document.getElementById('weekend');
  if(w&&w.parentElement&&!w.parentElement.dataset.bcnUnified){
   var col=w.parentElement;col.dataset.bcnUnified='1';col.classList.add('right-column');
