@@ -54,3 +54,8 @@ if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t
 (function(){var/**/s=document.createElement('script');s.src='/rightcolumn.js?v=20261230-card2';document.body.appendChild(s);})();
 (function(){var/**/s=document.createElement('script');s.src='/rightcolumn.js?v=20261230-card2';document.body.appendChild(s);})();
 (function(){var/**/s=document.createElement('script');s.src='/rightcolumn.js?v=20261230-card2';document.body.appendChild(s);})();
+
+// More Resources right-column 4-card rule: load fresh rightcolumn.js.
+(function(){var s=document.createElement('script');s.src='/rightcolumn.js?v=20261230-right4';document.head.appendChild(s);})();
+
+
